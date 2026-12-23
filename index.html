@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)blob:https://www.workbuddy.cn/4fea5451-fe3a-49cb-8171-c19ee0d65f78 -->
+<html lang="zh-CN" data-page-node-id="Sgq5EprxCDPgMZo8Z9mIbh"><!--pnid:X5oLkXSukwyWq6BQtVCdqR--><head data-page-node-id="Ds5QmpgnUI9HoNLbcgDRLR"><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><script data-smartpage-injected="storage">(function(){
+try{
+  void window.localStorage;
+  void window.sessionStorage;
+}catch(e){
+  var QUOTA=5242880;
+  var TYPE="SMARTPAGE_STORAGE";
+  var CHANNEL="891075da-6272-409e-b106-1724801cf938";
+  function install(name, pairs, persist){
+    var data=Object.create(null);
+    var order=[];
+    if(pairs){
+      for(var i=0;i<pairs.length;i++){
+        var key=String(pairs[i][0]);
+        var value=String(pairs[i][1]);
+        if(!Object.prototype.hasOwnProperty.call(data,key)) order.push(key);
+        data[key]=value;
+      }
+    }
+    function bytes(){
+      var n=0;
+      for(var i=0;i<order.length;i++){
+        var key=order[i];
+        n+=(key.length+String(data[key]).length)*2;
+      }
+      return n;
+    }
+    function notify(op,key,value){
+      if(!persist||!parent||!parent.postMessage) return;
+      try{ parent.postMessage({type:TYPE,channelId:CHANNEL,area:'local',op:op,key:key,value:value},'*'); }catch(err){}
+    }
+    var api={
+      getItem:function(k){ k=String(k); return Object.prototype.hasOwnProperty.call(data,k)?data[k]:null; },
+      setItem:function(k,v){
+        k=String(k); v=String(v);
+        var had=Object.prototype.hasOwnProperty.call(data,k);
+        var old=data[k];
+        if(!had) order.push(k);
+        data[k]=v;
+        if(bytes()>QUOTA){
+          if(had){ data[k]=old; } else { delete data[k]; order.pop(); }
+          throw new DOMException('Storage quota exceeded','QuotaExceededError');
+        }
+        notify('set',k,v);
+      },
+      removeItem:function(k){
+        k=String(k);
+        if(!Object.prototype.hasOwnProperty.call(data,k)) return;
+        delete data[k];
+        order=order.filter(function(x){return x!==k;});
+        notify('remove',k);
+      },
+      clear:function(){ data=Object.create(null); order=[]; notify('clear'); },
+      key:function(i){ return i>=0&&i<order.length?order[i]:null; },
+      get length(){ return order.length; }
+    };
+    var storage=new Proxy(api,{
+      get:function(t,p){
+        if(p in t){ var v=t[p]; return typeof v==='function'?v.bind(t):v; }
+        return typeof p==='string'&&Object.prototype.hasOwnProperty.call(data,p)?data[p]:undefined;
+      },
+      set:function(t,p,v){ t.setItem(String(p),v); return true; },
+      deleteProperty:function(t,p){ t.removeItem(String(p)); return true; },
+      has:function(t,p){ return (p in t)||(typeof p==='string'&&Object.prototype.hasOwnProperty.call(data,p)); },
+      ownKeys:function(){ return order.slice(); },
+      getOwnPropertyDescriptor:function(t,p){
+        return typeof p==='string'&&Object.prototype.hasOwnProperty.call(data,p)
+          ? {value:data[p],writable:true,enumerable:true,configurable:true}
+          : undefined;
+      }
+    });
+    try{
+      Object.defineProperty(window,name,{value:storage,writable:false,configurable:false});
+    }catch(e2){
+      window[name]=storage;
+    }
+  }
+  install('localStorage', [], true);
+  install('sessionStorage', null, false);
+  try{ void document.cookie; }catch(cookieErr){
+    try{
+      Object.defineProperty(document,'cookie',{configurable:true,get:function(){return '';},set:function(){}});
+    }catch(e3){}
+  }
+}
+})();</script><style data-smartpage-injected="scrollbar">
+:root{
+  color-scheme:light dark;
+  --ai-page-scrollbar-track:transparent;
+  --ai-page-scrollbar-thumb:rgba(0,0,0,.32);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ai-page-scrollbar-track:rgb(16,16,20);
+    --ai-page-scrollbar-thumb:rgba(255,255,255,.32);
+  }
+}
+html,body,*{
+  scrollbar-width:thin!important;
+  scrollbar-color:transparent var(--ai-page-scrollbar-track)!important;
+}
+html:hover,body:hover,body:hover *{
+  scrollbar-color:var(--ai-page-scrollbar-thumb) var(--ai-page-scrollbar-track)!important;
+}
+*::-webkit-scrollbar{
+  width:12px!important;
+  height:12px!important;
+}
+*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{
+  background:var(--ai-page-scrollbar-track)!important;
+}
+*::-webkit-scrollbar-thumb{
+  border:3px solid transparent!important;
+  border-radius:999px!important;
+  background-clip:padding-box!important;
+  background-color:transparent!important;
+}
+html:hover::-webkit-scrollbar-thumb,
+body:hover::-webkit-scrollbar-thumb,
+body:hover *::-webkit-scrollbar-thumb{
+  background-color:var(--ai-page-scrollbar-thumb)!important;
+}
+</style><script data-smartpage-injected="loader">(function(){
+var nonce='';
+try{var bytes=new Uint8Array(16);crypto.getRandomValues(bytes);for(var i=0;i<bytes.length;i++)nonce+=bytes[i].toString(16).padStart(2,'0')}catch(e){nonce=Math.random().toString(36).slice(2)+Date.now()}
+var runtimeNonce='';try{runtimeNonce=(document.currentScript&&(document.currentScript.nonce||document.currentScript.getAttribute('nonce')))||''}catch(e){}
+var ready=function(){parent.postMessage({type:'SMARTPAGE_LOADER_READY',loaderNonce:nonce,href:location.href},'*')};
+// srcDoc 内错误上报：opaque origin 下宿主拿不到 iframe console / contentDocument，
+// 预览白屏时看不到病因。捕获阶段监听能抓到资源加载失败（img/script/link 等，
+// 这类 error 不冒泡但在捕获阶段可达）与脚本运行错误，经 postMessage 转发给宿主
+// 落盘。限流 20 条，防异常页面刷屏。
+var errCount=0;
+var reportErr=function(payload){
+  if(errCount>=20)return;errCount++;
+  payload.type='SMARTPAGE_PAGE_ERROR';payload.loaderNonce=nonce;
+  try{parent.postMessage(payload,'*')}catch(e){}
+};
+window.addEventListener('error',function(e){
+  var t=e&&(e.target||e.srcElement);
+  if(t&&t!==window&&t.nodeType===1){
+    reportErr({kind:'resource',tag:String(t.tagName||'').toLowerCase(),url:String(t.src||t.href||'').slice(0,500)});
+  }else{
+    reportErr({kind:'script',message:String((e&&e.message)||'').slice(0,500),source:String((e&&e.filename)||'').slice(0,500),lineno:(e&&e.lineno)||0,colno:(e&&e.colno)||0});
+  }
+},true);
+window.addEventListener('unhandledrejection',function(e){
+  var r=e&&e.reason;var msg=r&&r.message?r.message:r;
+  reportErr({kind:'rejection',message:String(msg||'').slice(0,500)});
+});
+var restoreTimer=0;
+// 宿主按「脚本执行前的源文档」生成绑定计划。静态页面走完整序列校验；脚本追加、
+// 替换或用 innerHTML 重写局部子树时，以根元素/已有 pnid/HTML id 为锚点做子树级
+// 原子校验：未改写的静态源码节点原地绑定以保留当前子页与 JS 运行态，被脚本生成或
+// 覆写的动态子树不挂 pnid（编辑态只能交给 AI 修改）。存在重复 pnid 或文档根失配
+// 时仍拒绝绑定，由宿主安全回退到重新加载。
+function bindDocument(nodes){
+  if(!Array.isArray(nodes)||nodes.length>500000)return 'invalid-plan';
+  var actual=[],stack=[document.documentElement];
+  while(stack.length){
+    var node=stack.pop();
+    if(node.nodeType===1&&(node.hasAttribute('data-smartpage-injected')||node.hasAttribute('data-dm-internal')))continue;
+    if(node.nodeType===1||node.nodeType===3)actual.push(node);
+    for(var i=node.childNodes.length-1;i>=0;i--)stack.push(node.childNodes[i]);
+  }
+  function invalid(spec,live,j){
+    if(!spec||typeof spec.id!=='string'||spec.id.length>200)return 'invalid-node:'+j;
+    if(spec.type==='element'){
+      if(!live||live.nodeType!==1)return 'type-element:'+j+':'+(live?live.nodeType:'missing');
+      if(typeof spec.tag!=='string'||spec.tag.length>100||live.nodeName.toLowerCase()!==spec.tag.toLowerCase())return 'tag:'+j;
+    }else if(spec.type==='text'){
+      if(!live||live.nodeType!==3)return 'type-text:'+j+':'+(live?live.nodeType:'missing');
+    }else return 'invalid-type:'+j;
+    return '';
+  }
+  var j,spec,live,reason='',mapped=[];
+  if(actual.length===nodes.length){
+    for(j=0;j<nodes.length;j++){
+      reason=invalid(nodes[j],actual[j],j);
+      if(reason)break;
+      mapped[j]=actual[j];
+    }
+    if(!reason)return applyBindings(nodes,mapped);
+  }else{
+    reason='count:'+actual.length+':'+nodes.length;
+  }
+
+  // 子树级结构校验：先确认计划结构合法且实时 DOM 无重复 pnid。
+  var specById=Object.create(null),childElemsById=Object.create(null),childTextsById=Object.create(null),planDomIds=Object.create(null),rootSpec=null,bodySpecId='';
+  for(j=0;j<nodes.length;j++){
+    spec=nodes[j];
+    if(!spec||typeof spec.id!=='string'||spec.id.length>200)return 'invalid-node:'+j;
+    if(spec.type==='element'){
+      if(typeof spec.tag!=='string'||spec.tag.length>100)return 'tag:'+j;
+      specById[spec.id]=spec;
+      if(!rootSpec)rootSpec=spec;
+      if(spec.tag==='body'&&spec.parentElementId===rootSpec.id&&!bodySpecId)bodySpecId=spec.id;
+      if(typeof spec.domId==='string'&&spec.domId)planDomIds[spec.domId]=(planDomIds[spec.domId]||0)+1;
+      if(typeof spec.parentElementId==='string'){
+        if(!childElemsById[spec.parentElementId])childElemsById[spec.parentElementId]=[];
+        childElemsById[spec.parentElementId].push(spec);
+      }
+    }else if(spec.type==='text'){
+      if(typeof spec.parentElementId==='string'){
+        if(!childTextsById[spec.parentElementId])childTextsById[spec.parentElementId]=[];
+        childTextsById[spec.parentElementId].push(spec);
+      }
+    }else return 'invalid-type:'+j;
+  }
+  if(!rootSpec||rootSpec.tag!=='html')return reason||'invalid-plan';
+
+  var byId=Object.create(null),el,id,duplicate=false;
+  for(j=0;j<actual.length;j++){
+    el=actual[j];
+    if(el.nodeType!==1)continue;
+    id=el.getAttribute('data-page-node-id');
+    if(!id)continue;
+    if(byId[id]){duplicate=true;break}
+    byId[id]=el;
+  }
+  if(duplicate)return 'anchored:duplicate-id';
+
+  var rootLive=document.documentElement;
+  if(!rootLive||rootLive.nodeName.toLowerCase()!=='html')return reason||'root-mismatch';
+  var rootPnid=rootLive.getAttribute('data-page-node-id');
+  if(rootPnid&&rootPnid!==rootSpec.id)return reason||'root-pnid-mismatch';
+
+  var RAW_TAGS={script:1,style:1,textarea:1,title:1};
+  var REPEAT_TAGS={td:1,th:1,tr:1,li:1,option:1};
+  function normHint(raw){
+    var s=String(raw||'').replace(/[\u200B\uFEFF]/g,'').replace(/\s+/g,'');
+    return s.length<=64?s:(s.length+':'+s.slice(0,24)+'|'+s.slice(-24));
+  }
+  function isInjectedEl(node){
+    return node.hasAttribute('data-smartpage-injected')||node.hasAttribute('data-dm-internal');
+  }
+  function getLiveElementChildren(parent){
+    var out=[],ch=parent.children;
+    for(var n=0;n<ch.length;n++){
+      if(!isInjectedEl(ch[n]))out.push(ch[n]);
+    }
+    return out;
+  }
+  function getLiveTextChildren(parent){
+    var out=[],ch=parent.childNodes;
+    for(var n=0;n<ch.length;n++){
+      if(ch[n].nodeType===3)out.push(ch[n]);
+    }
+    return out;
+  }
+  function directTextMatches(elSpec,liveEl){
+    var tSpecs=childTextsById[elSpec.id];
+    if(!tSpecs||!tSpecs.length)return true;
+    var expected=[],k;
+    for(k=0;k<tSpecs.length;k++){
+      if(tSpecs[k].rawTextAncestor===null&&typeof tSpecs[k].textHint==='string'&&tSpecs[k].textHint){
+        expected.push(tSpecs[k].textHint);
+      }
+    }
+    if(!expected.length)return true;
+    var liveTexts=getLiveTextChildren(liveEl),actualHints=[];
+    for(k=0;k<liveTexts.length;k++){
+      var h=normHint(liveTexts[k].nodeValue);
+      if(h)actualHints.push(h);
+    }
+    if(actualHints.length!==expected.length)return false;
+    for(k=0;k<expected.length;k++){
+      if(actualHints[k]!==expected[k])return false;
+    }
+    return true;
+  }
+  function isHomogeneousRepeater(list){
+    if(list.length<2)return false;
+    var t=list[0].tag;
+    if(!REPEAT_TAGS[t])return false;
+    for(var k=1;k<list.length;k++){
+      if(list[k].tag!==t)return false;
+    }
+    return true;
+  }
+  function makeSet(){
+    if(typeof WeakSet==='function')return new WeakSet();
+    var arr=[];
+    return {
+      has:function(v){return arr.indexOf(v)!==-1},
+      add:function(v){if(arr.indexOf(v)===-1)arr.push(v)},
+      delete:function(v){var idx=arr.indexOf(v);if(idx!==-1)arr.splice(idx,1)}
+    };
+  }
+  var activeSet=makeSet(),committedSet=makeSet();
+  function createFrame(elSpec,liveEl,strong){
+    var liveElems=getLiveElementChildren(liveEl);
+    var domIdMap=Object.create(null),domIdPos=Object.create(null),k,cid;
+    for(k=0;k<liveElems.length;k++){
+      cid=liveElems[k].getAttribute('id');
+      if(!cid)continue;
+      if(cid in domIdMap){domIdMap[cid]=null}else{domIdMap[cid]=liveElems[k];domIdPos[cid]=k}
+    }
+    activeSet.add(liveEl);
+    return {
+      spec:elSpec,
+      live:liveEl,
+      strong:strong,
+      specElems:childElemsById[elSpec.id]||[],
+      liveElems:liveElems,
+      domIdMap:domIdMap,
+      domIdPos:domIdPos,
+      nextIdx:0,
+      cursor:0,
+      childSpecs:[],
+      childLives:[],
+      matchedChildCount:0,
+      failedChildCount:0,
+      hasStrongDescendant:false
+    };
+  }
+  var frames=[createFrame(rootSpec,rootLive,true)],rootResult=null,bodyBound=false;
+  while(frames.length){
+    var frame=frames[frames.length-1];
+    if(frame.nextIdx<frame.specElems.length){
+      var childSpec=frame.specElems[frame.nextIdx++];
+      var cand=null,childStrong=false,pos=-1;
+      if(byId[childSpec.id]){
+        var byIdEl=byId[childSpec.id];
+        if(byIdEl.nodeName.toLowerCase()===childSpec.tag&&!activeSet.has(byIdEl)&&!committedSet.has(byIdEl)){
+          cand=byIdEl;childStrong=true;
+          if(byIdEl.parentNode===frame.live){
+            pos=frame.liveElems.indexOf(byIdEl);
+            if(pos>=0&&pos+1>frame.cursor)frame.cursor=pos+1;
+          }
+        }
+      }else if(childSpec.domId){
+        var byDomEl=frame.domIdMap[childSpec.domId];
+        if(byDomEl&&byDomEl.nodeName.toLowerCase()===childSpec.tag&&!activeSet.has(byDomEl)&&!committedSet.has(byDomEl)){
+          var byDomPnid=byDomEl.getAttribute('data-page-node-id');
+          if(!byDomPnid||byDomPnid===childSpec.id){
+            cand=byDomEl;childStrong=true;
+            pos=frame.domIdPos[childSpec.domId];
+            if(pos>=0&&pos+1>frame.cursor)frame.cursor=pos+1;
+          }
+        }
+      }else if(frame.spec===rootSpec&&childSpec.tag==='head'&&document.head&&!activeSet.has(document.head)&&!committedSet.has(document.head)){
+        var headPnid=document.head.getAttribute('data-page-node-id');
+        if(!headPnid||headPnid===childSpec.id){
+          cand=document.head;childStrong=true;
+          pos=frame.liveElems.indexOf(cand);
+          if(pos>=0&&pos+1>frame.cursor)frame.cursor=pos+1;
+        }
+      }else if(frame.spec===rootSpec&&childSpec.tag==='body'&&document.body&&!activeSet.has(document.body)&&!committedSet.has(document.body)){
+        var bodyPnid=document.body.getAttribute('data-page-node-id');
+        if(!bodyPnid||bodyPnid===childSpec.id){
+          cand=document.body;childStrong=true;
+          pos=frame.liveElems.indexOf(cand);
+          if(pos>=0&&pos+1>frame.cursor)frame.cursor=pos+1;
+        }
+      }else{
+        var startPos=frame.liveElems.length>=frame.specElems.length&&typeof childSpec.elementIndex==='number'&&childSpec.elementIndex>frame.cursor?childSpec.elementIndex:frame.cursor;
+        pos=startPos;
+        while(pos<frame.liveElems.length&&(activeSet.has(frame.liveElems[pos])||committedSet.has(frame.liveElems[pos])))pos++;
+        var posEl=pos<frame.liveElems.length?frame.liveElems[pos]:null;
+        if(posEl&&posEl.nodeName.toLowerCase()===childSpec.tag){
+          var posPnid=posEl.getAttribute('data-page-node-id');
+          var posDomId=posEl.getAttribute('id');
+          if((!posPnid||posPnid===childSpec.id)&&(!posDomId||!planDomIds[posDomId])){
+            cand=posEl;childStrong=false;frame.cursor=pos+1;
+          }
+        }
+      }
+      if(cand){
+        frames.push(createFrame(childSpec,cand,childStrong));
+      }else{
+        frame.failedChildCount++;
+      }
+      continue;
+    }
+    frames.pop();
+    activeSet.delete(frame.live);
+    var valid=true;
+    if(!frame.strong){
+      if(!RAW_TAGS[frame.spec.tag]&&!directTextMatches(frame.spec,frame.live)){
+        valid=false;
+      }else if(frame.specElems.length>0){
+        if(frame.matchedChildCount===0){
+          valid=false;
+        }else if(!frame.hasStrongDescendant){
+          if(frame.liveElems.length<frame.specElems.length){
+            valid=false;
+          }else if(frame.failedChildCount>0&&(frame.failedChildCount>frame.matchedChildCount||isHomogeneousRepeater(frame.specElems))){
+            valid=false;
+          }
+        }
+      }
+    }
+    var outSpecs=[],outLives=[];
+    if(valid){
+      committedSet.add(frame.live);
+      if(frame.spec.id===bodySpecId&&frame.live===document.body)bodyBound=true;
+      outSpecs.push(frame.spec);outLives.push(frame.live);
+      if(!RAW_TAGS[frame.spec.tag]&&frame.spec.rawTextAncestor===null){
+        var tSpecs=childTextsById[frame.spec.id];
+        if(tSpecs&&tSpecs.length){
+          var liveTexts=getLiveTextChildren(frame.live),ti;
+          for(ti=0;ti<tSpecs.length;ti++){
+            var tSpec=tSpecs[ti];
+            if(tSpec.rawTextAncestor!==null||!Number.isInteger(tSpec.textIndex)||tSpec.textIndex<0)continue;
+            var lt=liveTexts[tSpec.textIndex];
+            if(lt&&typeof tSpec.textHint==='string'&&normHint(lt.nodeValue)===tSpec.textHint){
+              outSpecs.push(tSpec);outLives.push(lt);
+            }
+          }
+        }
+      }
+      for(var bi=0;bi<frame.childSpecs.length;bi++){
+        outSpecs.push(frame.childSpecs[bi]);outLives.push(frame.childLives[bi]);
+      }
+    }else{
+      for(var ri=0;ri<frame.childLives.length;ri++){
+        if(frame.childLives[ri]&&frame.childLives[ri].nodeType===1)committedSet.delete(frame.childLives[ri]);
+      }
+    }
+    if(frames.length){
+      var parentFrame=frames[frames.length-1];
+      if(valid){
+        for(var mi=0;mi<outSpecs.length;mi++){
+          parentFrame.childSpecs.push(outSpecs[mi]);parentFrame.childLives.push(outLives[mi]);
+        }
+        parentFrame.matchedChildCount++;
+        if(frame.strong||frame.hasStrongDescendant)parentFrame.hasStrongDescendant=true;
+      }else{
+        parentFrame.failedChildCount++;
+      }
+    }else{
+      rootResult={valid:valid,specs:outSpecs,lives:outLives};
+    }
+  }
+  if(!rootResult||!rootResult.valid||!rootResult.specs.length||(bodySpecId&&!bodyBound)){
+    return reason||'anchored:root-failed';
+  }
+  return applyBindings(rootResult.specs,rootResult.lives);
+
+  function applyBindings(plan,bound){
+    var j,spec,live;
+    for(j=0;j<plan.length;j++){
+      spec=plan[j];live=bound[j];
+      if(spec.type==='element'){
+        if(live.getAttribute('data-page-node-id')!==spec.id){
+          live.setAttribute('data-page-node-id',spec.id);
+        }
+      }else if(spec.rawTextAncestor===null){
+        var prev=live.previousSibling;
+        if(prev&&prev.nodeType===8&&typeof prev.nodeValue==='string'&&prev.nodeValue.indexOf('pnid:')===0){
+          if(prev.nodeValue!=='pnid:'+spec.id)prev.nodeValue='pnid:'+spec.id;
+        }else{
+          live.parentNode.insertBefore(document.createComment('pnid:'+spec.id),live);
+        }
+      }
+    }
+    return 'ok';
+  }
+}
+function scrollTop(){return window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0}
+function restore(top){
+  if(restoreTimer)clearTimeout(restoreTimer);
+  var until=Date.now()+1200;
+  function attempt(){
+    window.scrollTo(0,top);
+    if(scrollTop()<top-1&&Date.now()<until)restoreTimer=setTimeout(attempt,50);
+    else restoreTimer=0
+  }
+  attempt()
+}
+window.addEventListener('message',function(e){
+  if(e.source!==parent||!e.data||typeof e.data!=='object')return;
+  var d=e.data;
+  if(d.type==='SMARTPAGE_REQUEST_READY'){ready();return}
+  if(d.type==='SMARTPAGE_BIND_DOCUMENT'&&typeof d.requestId==='string'&&d.requestId.length<=80){
+    var bound='error';try{bound=bindDocument(d.nodes)}catch(error){bound='error:'+String(error)}
+    parent.postMessage({type:'SMARTPAGE_DOCUMENT_BOUND',requestId:d.requestId,value:bound},'*');return
+  }
+  if(d.type==='SMARTPAGE_GET_SCROLL'&&typeof d.requestId==='string'&&d.requestId.length<=80){
+    parent.postMessage({type:'SMARTPAGE_SCROLL',requestId:d.requestId,scrollTop:scrollTop(),hash:location.hash||''},'*');return
+  }
+  if(d.type==='SMARTPAGE_RESTORE_SCROLL'&&typeof d.scrollTop==='number'&&Number.isFinite(d.scrollTop)&&d.scrollTop>=0&&d.scrollTop<=10000000){
+    restore(d.scrollTop);return
+  }
+  if(d.type!=='SMARTPAGE_INJECT_SCRIPT'||d.loaderNonce!==nonce||d.kind!=='dm'||typeof d.script!=='string'||d.script.length>2097152)return;
+  try{if(!document.querySelector('script[data-smartpage-injected="dm"]')){
+    var script=document.createElement('script');script.setAttribute('data-smartpage-injected','dm');if(runtimeNonce)script.setAttribute('nonce',runtimeNonce);
+    script.onerror=function(){parent.postMessage({type:'SMARTPAGE_SCRIPT_INJECTED',loaderNonce:nonce,kind:'dm',success:false,error:'script execution failed'},'*')};
+    script.textContent=d.script+"\n;parent.postMessage({type:'SMARTPAGE_SCRIPT_INJECTED',loaderNonce:'"+nonce+"',kind:'dm',success:true},'*')";
+    document.head.appendChild(script)
+  }else{parent.postMessage({type:'SMARTPAGE_SCRIPT_INJECTED',loaderNonce:nonce,kind:'dm',success:false,error:'already injected'},'*')}
+  }catch(error){parent.postMessage({type:'SMARTPAGE_SCRIPT_INJECTED',loaderNonce:nonce,kind:'dm',success:false,error:String(error)},'*')}
+});
+// ─────────────────────── 画布缩放意图转发 ───────────────────────
+// opaque origin 下宿主拿不到本文档、wheel/keydown 又不跨 frame 冒泡，故缩放交互
+// 必须在 iframe 内捕获后经 postMessage 转发给宿主，由宿主统一施加**重排式 Page Zoom**
+// （对 iframe 元素设 CSS zoom 的档位缩放）。两类来源：
+// - Ctrl|⌘+滚轮（含触控板捏合，Chromium 合成为 ctrlKey 的 wheel）→ 逐档缩放；
+// - Ctrl|⌘ +/-/0 键盘 → 逐档缩放（0 复位）。
+// 必须 preventDefault：否则 Chromium 对本 iframe 施加默认 page zoom（与宿主共享
+// webContents，表现为整个客户端 UI 一起缩放）。
+function forwardZoom(payload){payload.loaderNonce=nonce;parent.postMessage(payload,'*')}
+addEventListener('wheel',function(e){
+  if(!(e.ctrlKey||e.metaKey)||e.altKey||e.defaultPrevented)return;
+  e.preventDefault();e.stopPropagation();
+  forwardZoom({type:'SMARTPAGE_CANVAS_ZOOM',kind:'wheel',deltaY:e.deltaY,ctrlKey:!!e.ctrlKey,metaKey:!!e.metaKey})
+},{capture:true,passive:false});
+addEventListener('keydown',function(e){
+  if(!(e.ctrlKey||e.metaKey)||e.altKey)return;
+  var k=e.key;
+  if(k!=='='&&k!=='+'&&k!=='-'&&k!=='_'&&k!=='0')return;
+  e.preventDefault();e.stopPropagation();
+  forwardZoom({type:'SMARTPAGE_CANVAS_ZOOM',kind:'key',key:k})
+},true);
+ready();setTimeout(ready,50);setTimeout(ready,150);setTimeout(ready,500)
+})();</script><script data-smartpage-injected="interceptor">(function(){
+window.__wbEditMode=false;
+window.__wbSetEditMode=function(v){window.__wbEditMode=!!v;};
+// about:srcdoc / blob: 沙箱文档注入 <base href> 后，history.replaceState/pushState
+// 传入 '#view' 等相对 URL 会按 document.baseURI 解析为跨源地址并抛 SecurityError，
+// 直接中断页面初始化脚本与 hash 路由。仅在 about:/blob: 协议下重写同文档 hash，
+// 保留原 history.state 与不触发 hashchange 的规范语义；显式跨源 URL 仍原样抛错。
+try{
+  var _histProto=window.History&&window.History.prototype;
+  var _isSandboxedUrl=function(){return location.protocol==='about:'||location.protocol==='blob:';};
+  var _sameBaseOrigin=function(raw){
+    try{
+      var r=new URL(raw,document.baseURI);
+      var b=new URL(document.baseURI);
+      if(r.origin===b.origin&&b.origin!=='null')return true;
+      return b.origin==='null'&&!/^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|\/\/)/.test(raw);
+    }catch(_){return false;}
+  };
+  var _wrapHistory=function(name){
+    var orig=_histProto&&_histProto[name];
+    if(typeof orig!=='function')return;
+    var wrapped=function(state,unused){
+      if(!_isSandboxedUrl()){return orig.apply(this,arguments);}
+      if(arguments.length<3||arguments[2]===undefined||arguments[2]===null){
+        return orig.call(this,state,unused);
+      }
+      var raw=String(arguments[2]);
+      if(raw===''){return orig.call(this,state,unused);}
+      var baseDoc=location.href.split('#')[0];
+      if(raw.charAt(0)==='#'){return orig.call(this,state,unused,baseDoc+raw);}
+      try{
+        return orig.call(this,state,unused,raw);
+      }catch(err){
+        if(!err||err.name!=='SecurityError'||!_sameBaseOrigin(raw)){throw err;}
+        var hashIdx=raw.indexOf('#');
+        if(hashIdx!==-1){return orig.call(this,state,unused,baseDoc+raw.slice(hashIdx));}
+        return orig.call(this,state,unused);
+      }
+    };
+    try{
+      Object.defineProperty(_histProto,name,{value:wrapped,configurable:true,writable:true});
+    }catch(_){
+      try{window.history[name]=wrapped;}catch(_2){}
+    }
+  };
+  _wrapHistory('replaceState');
+  _wrapHistory('pushState');
+  var _initialHash=/*__SMARTPAGE_INITIAL_HASH__*/null;
+  if(_initialHash&&location.hash!==_initialHash){
+    try{window.history.replaceState(window.history.state,'',_initialHash);}catch(_){}
+  }
+}catch(e){}
+// 禁用 Service Worker：预览是临时渲染环境，用户 HTML 里的 SW 只会带来危害——
+// 典型如 SW activate 后 postMessage(SW_UPDATED) 让页面 location.reload()，
+// 而重载又重新注册 SW，形成无限重载循环，几十毫秒内拖垮共享的宿主渲染进程
+// （srcDoc iframe 无独立进程），表现为白屏崩溃 killed exitCode=3。
+// 用一个 register 恒 reject 的桩替换：用户代码普遍带 .catch 兜底，静默失败即可，
+// 不影响页面内容渲染（SW 只管离线缓存）。用 try/catch 包裹：navigator.serviceWorker
+// 是只读属性，defineProperty 在个别环境可能抛错，失败也不应中断后续拦截脚本。
+try{
+  var _swReject=function(){return Promise.reject(new Error('ServiceWorker disabled in preview'));};
+  var _swStub={register:_swReject,getRegistration:function(){return Promise.resolve(undefined);},getRegistrations:function(){return Promise.resolve([]);},ready:new Promise(function(){}),addEventListener:function(){},removeEventListener:function(){}};
+  Object.defineProperty(navigator,'serviceWorker',{value:_swStub,configurable:true});
+}catch(e){}
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a');
+  if(!a||!a.getAttribute('href'))return;
+  if(window.__wbEditMode)return;
+  if(a.target==='_blank'||a.target==='_top')return;
+  var raw=a.getAttribute('href');
+  if(raw.charAt(0)==='#'){
+    e.preventDefault();
+    // srcDoc 的 base 指向资源目录；直接改当前文档 hash，避免跳离预览。
+    // 由浏览器触发 hashchange 并维护前进/后退，不另行模拟事件或历史。
+    location.hash=raw;
+    var id=raw.slice(1);
+    try{id=decodeURIComponent(id);}catch(_){}
+    if(id){
+      var el=document.getElementById(id);
+      if(el)el.scrollIntoView({behavior:'smooth'});
+    }else{
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    return;
+  }
+  var h=a.href;
+  // 内部 SPA 子页面导航：/static-html/ 下或 file:// 的 .html/.htm，交给宿主换 srcDoc。
+  if(/\.html?$/i.test(h)&&(h.indexOf('/static-html/')!==-1||h.startsWith('file://'))){
+    e.preventDefault();e.stopPropagation();
+    parent.postMessage({type:'ai-page-html-editor-navigate',href:h},'*');
+    return;
+  }
+  // 其余 http(s) 外部链接（含跳到别的域名的 .html）：iframe 自身导航会被宿主 CSP
+  // frame-src 拦截变白屏（#132087），改交给宿主用系统浏览器打开。
+  if(/^https?:\/\//i.test(h)){
+    e.preventDefault();e.stopPropagation();
+    parent.postMessage({type:'ai-page-html-editor-open-external',href:h},'*');
+  }
+},true);
+var origFetch=window.fetch;
+window.fetch=function(){
+  var url=arguments[0];
+  if(typeof url==='string'&&/\.html?(\?|$)/i.test(url)){
+    var fullUrl=url;
+    try{fullUrl=new URL(url,document.baseURI).href}catch(e){}
+    parent.postMessage({type:'ai-page-html-editor-spa-subpage',href:fullUrl},'*');
+  }
+  return origFetch.apply(this,arguments);
+};
+})();</script><script data-smartpage-injected="find">(function(){
+if(window.__smartPageFindInstalled)return;window.__smartPageFindInstalled=true;
+var EXCLUDED='script,style,template,noscript,iframe,canvas,svg,textarea,select,option,optgroup,datalist,progress,meter,video,audio,object,embed,[data-dm-internal],[data-smartpage-injected],[data-html-find-ignore]';
+var BLOCK=/^(block|flex|grid|table|table-row|table-cell|list-item|flow-root)/;
+var ranges=[];var current=-1;var query='';var matchCase=false;var activeRequestId=null;
+var allName='smartpage-find';var curName='smartpage-find-current';var sheet=null;var timer=0;
+function normalizeRequestId(value){return typeof value==='number'&&isFinite(value)&&Math.floor(value)===value&&value>0&&value<=9007199254740991?value:null}
+function supports(){try{return !!(window.CSS&&window.CSS.highlights&&window.Highlight&&window.CSSStyleSheet&&('adoptedStyleSheets' in document))}catch(e){return false}}
+function ensureSheet(){
+  if(sheet)return;sheet=new window.CSSStyleSheet();
+  var cs=getComputedStyle(document.documentElement);
+  var soft=(cs.getPropertyValue('--wb-warning-soft')||'').trim()||'rgba(255,213,79,0.4)';
+  var strong=(cs.getPropertyValue('--wb-warning')||'').trim()||'#ffb300';
+  var fg=(cs.getPropertyValue('--wb-color-text-primary')||'').trim()||'inherit';
+  sheet.replaceSync('::highlight('+allName+'){background-color:'+soft+';color:'+fg+';}::highlight('+curName+'){background-color:'+strong+';color:'+fg+';}');
+  document.adoptedStyleSheets=document.adoptedStyleSheets.concat([sheet]);
+}
+function paint(){
+  if(!supports())return;ensureSheet();
+  var all=new window.Highlight();for(var i=0;i<ranges.length;i++)all.add(ranges[i]);
+  window.CSS.highlights.set(allName,all);
+  window.CSS.highlights.set(curName,ranges[current]?new window.Highlight(ranges[current]):new window.Highlight());
+}
+function clearPaint(){try{if(window.CSS&&window.CSS.highlights){window.CSS.highlights.delete(allName);window.CSS.highlights.delete(curName)}}catch(e){}}
+function compute(){
+  ranges=[];if(!query||!document.body)return;
+  var runs=[];var run={text:'',parts:[]};
+  function flush(){if(run.text)runs.push(run);run={text:'',parts:[]}}
+  var stack=[{node:document.body}];
+  while(stack.length){
+    var entry=stack.pop();if(entry.exit){flush();continue}
+    var node=entry.node;
+    if(node.nodeType===3){
+      var text=node;var parentElement=text.parentElement;
+      if(text.data&&parentElement&&getComputedStyle(parentElement).visibility==='visible'){run.parts.push({node:text,start:run.text.length});run.text+=text.data}
+      continue;
+    }
+    if(node.nodeType!==1)continue;
+    var element=node;var style=getComputedStyle(element);
+    if((element.matches&&element.matches(EXCLUDED))||style.display==='none'||style.contentVisibility==='hidden')continue;
+    if(element.tagName==='BR'){flush();continue}
+    if(BLOCK.test(style.display)){flush();stack.push({node:node,exit:true})}
+    for(var i=node.childNodes.length-1;i>=0;i--)stack.push({node:node.childNodes[i]});
+  }
+  flush();
+  var escaped=query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  var expression;try{expression=new RegExp(escaped,matchCase?'gu':'giu')}catch(e){return}
+  for(var r=0;r<runs.length;r++){
+    var item=runs[r];expression.lastIndex=0;var match;var partIndex=0;
+    while((match=expression.exec(item.text))){
+      if(match[0]===''){expression.lastIndex++;continue}
+      var start=match.index;var end=start+match[0].length;
+      while(partIndex+1<item.parts.length&&item.parts[partIndex+1].start<=start)partIndex++;
+      var first=item.parts[partIndex];var lastIndex=partIndex;
+      while(lastIndex+1<item.parts.length&&item.parts[lastIndex+1].start<end)lastIndex++;
+      var last=item.parts[lastIndex];
+      try{var range=document.createRange();range.setStart(first.node,start-first.start);range.setEnd(last.node,end-last.start);ranges.push(range)}catch(error){}
+    }
+  }
+}
+function revealDetails(range){
+  if(!range)return;
+  var origin=range.startContainer.nodeType===1?range.startContainer:range.startContainer.parentElement;
+  var element=origin;var closed=[];
+  while(element){
+    if(element.tagName==='DETAILS'&&!element.open){
+      var direct=origin;while(direct&&direct.parentElement!==element)direct=direct.parentElement;
+      var summary=null;for(var i=0;i<element.children.length;i++){if(element.children[i].tagName==='SUMMARY'){summary=element.children[i];break}}
+      if(!summary||direct!==summary)closed.push(element);
+    }
+    element=element.parentElement;
+  }
+  for(var j=closed.length-1;j>=0;j--)closed[j].open=true;
+}
+function scrollToRange(range){
+  if(!range||!range.getBoundingClientRect)return;var element=range.startContainer.parentElement;
+  while(element){
+    var style=getComputedStyle(element);var root=element===document.scrollingElement;
+    if(root||/(auto|scroll|overlay)/.test(style.overflowY+' '+style.overflowX)){
+      var hit=range.getBoundingClientRect();var box=root?{top:0,left:0,bottom:window.innerHeight,right:window.innerWidth}:element.getBoundingClientRect();
+      var dy=(hit.top<box.top||hit.bottom>box.bottom)?hit.top-box.top-(box.bottom-box.top)/2:0;
+      var dx=(hit.left<box.left||hit.right>box.right)?hit.left-box.left-(box.right-box.left)/2:0;
+      if(dy||dx){if(root)window.scrollBy({top:dy,left:dx,behavior:'instant'});else element.scrollBy({top:dy,left:dx,behavior:'instant'})}
+    }
+    element=element.parentElement;
+  }
+}
+function post(failed,requestId){var msg={type:'SMARTPAGE_FIND_RESULT',total:ranges.length,current:current,failed:!!failed};if(requestId!==null)msg.requestId=requestId;parent.postMessage(msg,'*')}
+function runQuery(keepCurrent,requestId){
+  var previous=ranges[current];
+  try{compute()}catch(e){ranges=[];current=-1;clearPaint();post(true,requestId);return}
+  if(!ranges.length){current=-1;clearPaint();post(false,requestId);return}
+  var retained=-1;
+  if(keepCurrent&&previous){for(var i=0;i<ranges.length;i++){var range=ranges[i];if(range.startContainer===previous.startContainer&&range.startOffset===previous.startOffset&&range.endContainer===previous.endContainer&&range.endOffset===previous.endOffset){retained=i;break}}}
+  current=retained>=0?retained:0;if(retained<0)revealDetails(ranges[current]);paint();if(retained<0)scrollToRange(ranges[current]);post(false,requestId);
+}
+function navigate(direction,requestId){if(!ranges.length)return;current=(current+direction+ranges.length)%ranges.length;revealDetails(ranges[current]);paint();scrollToRange(ranges[current]);post(false,requestId)}
+function clearAll(){if(timer){clearTimeout(timer);timer=0}ranges=[];current=-1;query='';activeRequestId=null;stopObserver();clearPaint()}
+var observing=false;
+var observer=new MutationObserver(function(){if(!query)return;if(timer)clearTimeout(timer);var scheduledRequestId=activeRequestId;timer=setTimeout(function(){timer=0;if(!query||scheduledRequestId!==activeRequestId)return;runQuery(true,scheduledRequestId)},150)});
+function startObserver(){if(observing||!document.documentElement)return;try{observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','style','hidden','open']});observing=true}catch(e){}}
+function stopObserver(){if(!observing)return;try{observer.disconnect()}catch(e){}observing=false}
+function ready(){parent.postMessage({type:'SMARTPAGE_FIND_READY',supported:supports()},'*')}
+addEventListener('message',function(event){
+  if(event.source!==parent||!event.data||typeof event.data!=='object')return;var data=event.data;
+  if(data.type==='SMARTPAGE_FIND_QUERY'){var nextRequestId=normalizeRequestId(data.requestId);if(timer){clearTimeout(timer);timer=0}query=typeof data.query==='string'?data.query:'';matchCase=!!data.matchCase;if(!query){clearAll();post(false,nextRequestId);return}activeRequestId=nextRequestId;startObserver();runQuery(false,nextRequestId)}
+  else if(data.type==='SMARTPAGE_FIND_NAV'){var navRequestId=normalizeRequestId(data.requestId);if(activeRequestId!==null||data.requestId!==undefined){if(navRequestId===null||navRequestId!==activeRequestId)return}navigate(data.direction<0?-1:1,activeRequestId)}
+  else if(data.type==='SMARTPAGE_FIND_CLEAR')clearAll();
+  else if(data.type==='SMARTPAGE_FIND_REQUEST_READY')ready();
+},false);
+addEventListener('keydown',function(event){
+  if((event.ctrlKey||event.metaKey)&&!event.altKey&&(event.key==='f'||event.key==='F')){event.preventDefault();event.stopPropagation();parent.postMessage({type:'SMARTPAGE_FIND_HOTKEY'},'*');return}
+  if(event.key==='Escape'&&query){event.preventDefault();event.stopPropagation();parent.postMessage({type:'SMARTPAGE_FIND_ESCAPE'},'*')}
+},true);
+ready();setTimeout(ready,150);setTimeout(ready,500);
+})();</script><!--pnid:8lfNJZEE1gObok95M9aw17-->
+<!--pnid:kxC907S8kdo0E5AEyXrmoF-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="XcPtdgKVRBunPQBxOaurZk"><!--pnid:oUbtoldAioqoBU3Lrb4IMA-->
+<title>金蝶11月对账单</title><!--pnid:rzpwmRVT8bfUYeLgnCLLvW-->
+<style>
+  :root{
+    --navy:#1F3864;
+    --navy-soft:#2C4A7C;
+    --line:#C3CEDA;
+    --line-soft:#DCE4EC;
+    --zebra:#F4F7FB;
+    --total-bg:#E4EBF3;
+    --text:#1A2130;
+    --muted:#67758A;
+    --focus:#EAF3FF;
+    --focus-ring:#2F6FD0;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;
+    color:var(--text);
+    background:#EEF1F6;
+    padding:26px 18px 60px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{max-width:1080px;margin:0 auto;}
+
+  /* ---------- 顶栏 ---------- */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:14px;flex-wrap:wrap;
+    background:#fff;border:1px solid var(--line);
+    border-radius:10px;padding:12px 16px;margin-bottom:18px;
+    box-shadow:0 2px 8px rgba(31,56,100,.06);
+  }
+  .brand{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--navy);letter-spacing:.4px;}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 3px rgba(31,56,100,.14);}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;}
+  .btn{
+    font-family:inherit;font-size:13px;line-height:1;
+    padding:9px 14px;border-radius:7px;cursor:pointer;
+    border:1px solid var(--line);background:#fff;color:var(--navy);
+    transition:.15s;
+  }
+  .btn:hover{border-color:var(--navy);background:#F5F8FD;}
+  .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .btn.primary:hover{background:var(--navy-soft);}
+  .btn.ghost{color:var(--muted);}
+  .btn.ghost:hover{color:#A33A3A;border-color:#E0B4B4;background:#FDF6F6;}
+
+  /* ---------- 纸张 ---------- */
+  .sheet{
+    background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:30px 30px 26px;box-shadow:0 4px 18px rgba(31,56,100,.08);
+  }
+  .title{
+    margin:0 0 4px;text-align:center;font-size:24px;letter-spacing:4px;
+    font-weight:700;color:var(--navy);
+  }
+  .subtitle{
+    text-align:center;font-size:12.5px;color:var(--text);font-weight:600;margin:0 0 22px;letter-spacing:.6px;
+    display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  }
+  .date-input{
+    font-family:inherit;font-size:12.5px;font-weight:600;color:#0B1B33;
+    border:1px solid #8FA1B8;border-radius:5px;padding:3px 7px;
+    background:#F2F6FB;outline:none;cursor:pointer;letter-spacing:0;
+  }
+  .date-input:focus{border-color:var(--navy);background:var(--focus);}
+  .print-period{display:none;}
+
+  /* ---------- 表格 ---------- */
+  .table-wrap{
+    border:1px solid var(--navy);border-radius:6px;overflow:hidden;
+  }
+  table{border-collapse:collapse;width:100%;table-layout:fixed;}
+  col.c-idx{width:52px;}
+  col.c-date{width:144px;}
+  col.c-company{width:auto;}
+  col.c-money{width:122px;}
+  col.c-op{width:56px;}
+
+  thead th{
+    background:var(--navy);color:#fff;
+    font-size:14px;font-weight:700;letter-spacing:.5px;
+    padding:13px 8px;text-align:center;line-height:1.35;
+    border-right:1px solid rgba(255,255,255,.16);
+  }
+  thead th:last-child{border-right:none;}
+  thead th{white-space:nowrap;}
+
+  tbody td{
+    height:46px;padding:8px 10px;font-size:13.5px;
+    border-top:1px solid var(--line-soft);
+    border-right:1px solid var(--line-soft);
+    vertical-align:middle;
+    overflow:hidden;
+  }
+  tbody td:last-child{border-right:none;}
+  tbody tr:nth-child(even) td{background:var(--zebra);}
+  tbody tr.row:hover td{background:#EDF4FD;}
+
+  td.c{text-align:center;}
+  td.r{text-align:right;font-variant-numeric:tabular-nums;}
+  td.idx{color:var(--muted);font-weight:600;}
+  td.company{text-align:left;white-space:nowrap;text-overflow:ellipsis;}
+  td.calc{color:#3B4A61;background:#F9FBFE;cursor:not-allowed;font-weight:600;}
+  tbody tr:nth-child(even) td.calc{background:#F0F5FB;}
+
+  td.edit{cursor:text;}
+  td.edit:focus{
+    outline:none;background:var(--focus);
+    box-shadow:inset 0 0 0 2px var(--focus-ring);
+    border-radius:2px;
+  }
+  tr.row td.edit:focus{background:var(--focus);}
+
+  .ph{background:#FFF3BF;border-radius:3px;padding:0 2px;color:#8A6D1B;}
+  td.sel{background:#DCEBFF !important;box-shadow:inset 0 0 0 1px #2F6FD0;}
+  td.sel-active{box-shadow:inset 0 0 0 2px #1F5FD0 !important;}
+
+  /* 删除按钮 */
+  td.op{text-align:center;padding:6px 4px;}
+  .del{
+    width:24px;height:24px;line-height:1;border-radius:50%;
+    border:1px solid transparent;background:transparent;color:#B9C3D1;
+    font-size:16px;cursor:pointer;transition:.15s;
+  }
+  .del:hover{color:#C0392B;background:#FDECEC;border-color:#F0C9C9;}
+
+  /* 合计行 */
+  tfoot td{
+    background:var(--total-bg);font-weight:700;color:var(--navy);
+    padding:13px 10px;font-size:14px;
+    border-top:1.5px solid var(--navy);
+  }
+  tfoot td.r{font-variant-numeric:tabular-nums;}
+  tfoot td.text{letter-spacing:1px;text-align:center;}
+
+  /* ---------- 历史存档弹窗与提示 ---------- */
+  .modal-mask{
+    display:none;position:fixed;inset:0;z-index:50;
+    background:rgba(20,32,54,.42);align-items:center;justify-content:center;padding:20px;
+  }
+  .modal-mask.open{display:flex;}
+  .modal{
+    background:#fff;border-radius:10px;box-shadow:0 18px 48px rgba(20,32,54,.22);
+    width:min(680px,100%);max-height:82vh;display:flex;flex-direction:column;overflow:hidden;
+  }
+  .modal-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:15px 20px;background:var(--navy);color:#fff;
+  }
+  .modal-head h2{margin:0;font-size:16px;font-weight:700;letter-spacing:.5px;}
+  .modal-close{
+    border:none;background:transparent;color:#fff;font-size:22px;line-height:1;
+    cursor:pointer;padding:0 4px;
+  }
+  .modal-body{padding:16px 20px;overflow-y:auto;}
+  .hist-empty{color:var(--muted);font-size:13.5px;text-align:center;padding:36px 10px;}
+  .hist-item{
+    border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .hist-info{min-width:0;}
+  .hist-name{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+  .hist-meta{font-size:12px;color:var(--muted);line-height:1.6;}
+  .hist-ops{display:flex;gap:6px;flex-shrink:0;}
+  .hist-ops .btn{padding:6px 10px;font-size:12px;}
+  .hist-ops .btn.danger{color:#A33A3A;}
+  .hist-ops .btn.danger:hover{border-color:#E0B4B4;background:#FDF6F6;}
+  .toast{
+    display:none;position:fixed;left:50%;bottom:28px;transform:translateX(-50%);
+    z-index:60;background:var(--navy);color:#fff;padding:9px 18px;border-radius:6px;
+    font-size:13px;box-shadow:0 8px 24px rgba(20,32,54,.25);
+  }
+  .toast.show{display:block;}
+
+  /* ---------- 打印 ---------- */
+  @media print{
+    @page{size:A4;margin:1.2cm;}
+    html,body{background:#fff;padding:0;margin:0;overflow:visible !important;width:100%;}
+    .app{max-width:none;}
+    .topbar,.no-print{display:none !important;}
+    .sheet{border:none;box-shadow:none;padding:0;border-radius:0;}
+    .table-wrap{overflow:visible !important;border:none;border-left:2px solid var(--navy) !important;border-right:3px solid var(--navy) !important;border-radius:0;}
+    table{min-width:0 !important;width:100% !important;table-layout:fixed;border:none !important;}
+    thead th:first-child,tbody td:first-child,tfoot td:first-child{border-left:none !important;}
+    thead th:nth-last-child(2),tbody td:nth-last-child(2),tfoot td:nth-last-child(2){border-right:none !important;}
+    tfoot td{border-bottom:2px solid var(--navy);}
+    col.c-idx{width:6% !important;}
+    col.c-date{width:19% !important;}
+    col.c-company{width:auto !important;}
+    col.c-money{width:14% !important;}
+    col.c-op{display:none;}
+    .title{font-size:18pt;margin-bottom:4px;}
+    .subtitle{font-size:10pt;margin-bottom:14px;letter-spacing:0;}
+    .date-input,.sub-sep{display:none !important;}
+    .print-period{display:inline;color:var(--text);font-weight:600;}
+    td.company{white-space:normal;overflow:visible;text-overflow:clip;}
+    thead th{font-size:9.5pt;padding:7px 4px;white-space:nowrap;letter-spacing:0;}
+    tbody td{height:26px;font-size:9.5pt;padding:5px 6px;}
+    tfoot td{font-size:9.5pt;padding:7px 6px;}
+    td.sel{background:#fff !important;box-shadow:none !important;}
+    tbody tr:nth-child(even) td.sel{background:var(--zebra) !important;}
+    td.sel-active{box-shadow:none !important;}
+    .sheet, thead th, tbody td, tfoot td{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+
+  @media screen and (max-width:760px){
+    body{padding:14px 8px 40px;}
+    .sheet{padding:18px 12px;}
+    .table-wrap{overflow-x:auto;}
+    table{min-width:760px;}
+  }
+</style><!--pnid:z4RX94fQ2VDJzNVjztz3xI-->
+</head><!--pnid:EnsCgk9t7G4D0CCH7xTXDC-->
+<body data-page-node-id="FM5TD4WGcvkyTZRQwkNbn9"><!--pnid:isQm9ZanYDdScFBjj19gf2-->
+<div class="app" data-page-node-id="wxZSH0UovXlTIfTWwqpWO7"><!--pnid:6VZ5n1x6xc5taUqCJSuDsk-->
+  <div class="topbar no-print" data-page-node-id="GWxHSyBPlJaUWRfNUl78aB"><!--pnid:w4ffwk5nXWUTKUJZ3sBeRd-->
+    <div class="brand" data-page-node-id="78RvdQHUT2LBqHm51KLjIP"><span class="dot" data-page-node-id="8PlKyJ3V2dBrWb0yjTL9MH"></span><!--pnid:TUvmuRpx8cdBuTQbABh7Jk-->金蝶对账单</div><!--pnid:o95LMTpaA1VvA1FkMItMUw-->
+    <div class="actions" data-page-node-id="2AAJ1iKa8GjNjhC6jAHrCl"><!--pnid:5ahFm52XZUc5ROYAWF7bkE-->
+      <button class="btn primary" id="addRow" data-page-node-id="kYs85CuPGnsQVMcSmfilQu"><!--pnid:jnGoUPFBwKrV1MnEhk5VA5-->＋ 添加一行</button><!--pnid:RS3DY9TJQCTB16RIk9o4bB-->
+      <button class="btn" id="printBtn" data-page-node-id="C19XfmhqdTA6IjA5kaRcEr"><!--pnid:EHDClXPM4FdCa5XQSGJucO-->打印 / 存 PDF</button><!--pnid:urf3gphPYX2y7F9KHEKZg9-->
+      <button class="btn" id="exportBtn" data-page-node-id="pOOYHKQiEKA0ymetlr87nM"><!--pnid:cgRAfIyGTwQSpooJeD46Kk-->导出 Excel</button><!--pnid:SJEeMgtlUc1nGJJ8UBTyeX-->
+      <button class="btn" id="archiveBtn" data-page-node-id="11rFkjnEEOSiJoDKGCLxDD"><!--pnid:d0AQwUFnVbgPK8x4lBPz4u-->另存历史</button><!--pnid:l9GN4jUgzf3ZeBHYpcXQLV-->
+      <button class="btn" id="historyBtn" data-page-node-id="5S2R2BYsWrsLWzLWW5jhCw"><!--pnid:xWkN46ujRsVEvoZxFP2Lvr-->历史存档</button><!--pnid:57SUbxNrDdjnweW8aweCCC-->
+      <button class="btn ghost" id="resetBtn" data-page-node-id="5kbaWdGcNKt4MAqeDCikdt"><!--pnid:WmICvHV3C2dVNUiECJPNPF-->清空重来</button><!--pnid:PEX29bxPOQtKGavq9cHU0K-->
+    </div><!--pnid:TS5GEVPSlFT3pwnRjsi1om-->
+  </div><!--pnid:1yoMmC4PEK8f7MUTowYkSC-->
+
+  <div class="sheet" data-page-node-id="vrbRjj9jzfK3cz0Babq04d"><!--pnid:xryVNxtJJ3Y13mtaLje61H-->
+    <h1 class="title" data-page-node-id="7rldDP3jFOK9Vde63xhGWh"><!--pnid:2xp13W8wLDRwwlUK9NE2FS-->金蝶对账单</h1><!--pnid:Yp8SuF1DZ21gGGQnNM4ZRE-->
+    <p class="subtitle" data-page-node-id="KAdrnpH9Ebo9APR236AgYJ"><!--pnid:HPKpJFNxSUvZBwpPzQFR3C-->对账期间：
+      <input type="date" class="date-input" id="periodStart" aria-label="对账开始日期" data-page-node-id="5l3Tc8IWJZNCPpjexJe78C"><!--pnid:GhKJHCgEdwdDJZP19EJ6d0-->
+      <span class="sub-sep" data-page-node-id="IgixGrFgRqaSAi9GrwSuHK"><!--pnid:VLCCgeeSo2XA310HEEmoZe-->至</span><!--pnid:XAQ1e3LH4YKVATxE2sXKde-->
+      <input type="date" class="date-input" id="periodEnd" aria-label="对账结束日期" data-page-node-id="TF7AU11RCYe9h6fSMGfjor"><!--pnid:2qbnhPgZ2n4uiRvvWmGsSU-->
+      <span class="print-period" id="printPeriod" data-page-node-id="tKZnwpE2dNf7442bN05ppK">2026-11-01 至 2026-11-30</span><!--pnid:7WrikAKvvoLDFqWGbb69HK-->
+    </p><!--pnid:cVwRSvCReRFTQ20ugVDZ0V-->
+
+    <div class="table-wrap" data-page-node-id="GJLF3rVHsqVcmtMEXben9k"><!--pnid:8osuPnsTgcS4JYVZCMR5gb-->
+      <table id="bill" data-page-node-id="DWBdDqYVWeZyzJjrMAw3sx"><!--pnid:zHBl4hzBDtDvM7uTp08qfV-->
+        <colgroup data-page-node-id="4RcMcCUtnhdUueBm2IDdeg"><!--pnid:OOa1GAybqabGFSBPIUdKRV-->
+          <col class="c-idx" data-page-node-id="sBJE1uYmw60wR8GsUrfB2B"><col class="c-date" data-page-node-id="oN06QMW4gv6sXSzaHnBsu0"><col class="c-company" data-page-node-id="vlHiMhhfGQlwLGGqvwIX7z"><!--pnid:I426wOVmMYvKv0pVUwYgi0-->
+          <col class="c-money" data-page-node-id="6nTbgdv2TMWsBN93X4yT2x"><col class="c-money" data-page-node-id="oSsqcL5BJZP5tYhSKhLFq8"><col class="c-money" data-page-node-id="CBetp72lk6PW3HGo3QBvFL"><!--pnid:YFxFnmBrdkKIMQvJrua9fZ-->
+          <col class="c-op" data-page-node-id="ojeEKiBW1PmA01soYKY5YK"><!--pnid:L5BnRktPpBo1eQlT3s3ks3-->
+        </colgroup><!--pnid:QKlTvwnb0kMss5H14iuMDA-->
+        <thead data-page-node-id="GPagRQegFGi06NUBhPODLZ"><!--pnid:ga4At7PKAY3xuozHBrTn5L-->
+          <tr data-page-node-id="Y3fyJRBALkOqyPSfzQNJnD"><!--pnid:LkZeuHGL8K8r7s4BcCSSfb-->
+            <th data-page-node-id="JDVSyc2SAjelYVjEIQhc2z"><!--pnid:mjGJORGO3xWEACMN6ttwhA-->序号</th><!--pnid:0UbURpoDpGO8AXSHgsVGnn-->
+            <th data-page-node-id="P9IOazB63IEc7qbtUFT1bg"><!--pnid:2NJ5r3mCAoqjMY7gMCqsW3-->客户付款时间</th><!--pnid:8J6guO5EAyHPtUTsLaExBy-->
+            <th data-page-node-id="8rMMQpenzxgO50xXco7bAO"><!--pnid:byjYVu9CN0Y2xXZLkwW4Iv-->公司抬头</th><!--pnid:7FfP39MSSQW3cWeSLAiWxo-->
+            <th data-page-node-id="dQUjCsBa3zwKpv7U9cRuf8"><!--pnid:lzIurwLubBRhw48G5xYmdb-->成交价</th><!--pnid:c1MCuyajmEHtRahjhDuEDs-->
+            <th data-page-node-id="3yMUp2SfiUs6UqfbFgFVEG"><!--pnid:TOPrG6RbWxuoa1drVooy3n-->金蝶扣除</th><!--pnid:pIGFrttv3VDyKvKELbs9iz-->
+            <th data-page-node-id="2xcFch7KBJGxBMPr6yXIw4"><!--pnid:5wsMZ3juDQkiREFgXd1TS5-->分成金额</th><!--pnid:hsiHeE6EHDMJPgZ8OQUUK1-->
+            <th class="no-print" data-page-node-id="dSL3VcUEE1EuGRL1PECoij"><!--pnid:sM3GiGihaJAUV9zjCjYy6P-->操作</th><!--pnid:xTAZA2IlszP7UHuS63kknL-->
+          </tr><!--pnid:UdJhJHeRIirSeeYloSFVVn-->
+        </thead><!--pnid:tAaZIpByMvZykBfiPjzECu-->
+        <tbody id="tbody" data-page-node-id="lZ9lslH5nRAB8qzdM6Mb04"><tr class="row"><td class="c idx">1</td><td class="c edit" contenteditable="true" data-f="date"></td><td class="edit company" contenteditable="true" data-f="company"></td><td class="r edit" contenteditable="true" data-f="price" inputmode="decimal"></td><td class="r edit" contenteditable="true" data-f="deduct" inputmode="decimal"></td><td class="r calc" data-f="share" title="自动计算：成交价 － 金蝶扣除，最低为 0"></td><td class="op no-print"><button class="del" type="button" title="删除该行">×</button></td></tr><tr class="row"><td class="c idx">2</td><td class="c edit" contenteditable="true" data-f="date"></td><td class="edit company" contenteditable="true" data-f="company"></td><td class="r edit" contenteditable="true" data-f="price" inputmode="decimal"></td><td class="r edit" contenteditable="true" data-f="deduct" inputmode="decimal"></td><td class="r calc" data-f="share" title="自动计算：成交价 － 金蝶扣除，最低为 0"></td><td class="op no-print"><button class="del" type="button" title="删除该行">×</button></td></tr><tr class="row"><td class="c idx">3</td><td class="c edit" contenteditable="true" data-f="date"></td><td class="edit company" contenteditable="true" data-f="company"></td><td class="r edit" contenteditable="true" data-f="price" inputmode="decimal"></td><td class="r edit" contenteditable="true" data-f="deduct" inputmode="decimal"></td><td class="r calc" data-f="share" title="自动计算：成交价 － 金蝶扣除，最低为 0"></td><td class="op no-print"><button class="del" type="button" title="删除该行">×</button></td></tr><tr class="row"><td class="c idx">4</td><td class="c edit" contenteditable="true" data-f="date"></td><td class="edit company" contenteditable="true" data-f="company"></td><td class="r edit" contenteditable="true" data-f="price" inputmode="decimal"></td><td class="r edit" contenteditable="true" data-f="deduct" inputmode="decimal"></td><td class="r calc" data-f="share" title="自动计算：成交价 － 金蝶扣除，最低为 0"></td><td class="op no-print"><button class="del" type="button" title="删除该行">×</button></td></tr><tr class="row"><td class="c idx">5</td><td class="c edit" contenteditable="true" data-f="date"></td><td class="edit company" contenteditable="true" data-f="company"></td><td class="r edit" contenteditable="true" data-f="price" inputmode="decimal"></td><td class="r edit" contenteditable="true" data-f="deduct" inputmode="decimal"></td><td class="r calc" data-f="share" title="自动计算：成交价 － 金蝶扣除，最低为 0"></td><td class="op no-print"><button class="del" type="button" title="删除该行">×</button></td></tr></tbody><!--pnid:rsQcaCpYbjoZ6OQmDhgx23-->
+        <tfoot data-page-node-id="z3AawvkBQHjE5OuisWdbRG"><!--pnid:TXgQWTF4i92UNPiBanVH87-->
+          <tr data-page-node-id="MqxToxiUZ3bjwN5szEkzSE"><!--pnid:d8418NmUz2iZhgO02jQNYJ-->
+            <td class="text" colspan="3" id="totalLabel" data-page-node-id="UFbEa6OuyeaELTqDgFdMHC">本月小计</td><!--pnid:OCPV6NBqSwPGJbzrHMqYIu-->
+            <td class="r" id="totalPrice" data-page-node-id="f3yXInW4xtWgsAHCBD5dPB"></td><!--pnid:ZL0w9VSCChPINCSpl1ynhf-->
+            <td class="r" id="totalDeduct" data-page-node-id="3wg608ixPnZvmPEF5M42FC"></td><!--pnid:w4lXl5AUZ6XHUZ88cH30zs-->
+            <td class="r" id="totalShare" data-page-node-id="Qf4MWwbInkOyCFaYFtSwet"></td><!--pnid:blW5FItZCVZuvw2EfB4Gcd-->
+            <td class="no-print" data-page-node-id="XOsEjdNHYXTHnQmXjjrGK9"></td><!--pnid:k9dLipD0LmhIxVlsqloUFG-->
+          </tr><!--pnid:8AVxo6M9buB53KFyczFVx7-->
+        </tfoot><!--pnid:XRAA4IJBOagxic21nCUUzX-->
+      </table><!--pnid:p8uDt7xboXKXpinlX2Fh8x-->
+    </div><!--pnid:ryRu3qgnw5CaEEpstFdViu-->
+
+  </div><!--pnid:U8VbyfyX9orHoWQUmM0WjU-->
+
+  <div class="modal-mask no-print" id="historyModal" data-page-node-id="cEX7Mgo6hFxtC1Jcqggo52"><!--pnid:jEtFWb6gm3LuNC7vhKbBVw-->
+    <div class="modal" data-page-node-id="1MieMEwMp6XTSStxTT7L8p"><!--pnid:94Alfe56xGlf7pa3C9JsAZ-->
+      <div class="modal-head" data-page-node-id="gCpxna0XnEHvqjPuIuL2SN"><!--pnid:2QmxnqVFwguskOTEyHWWOx-->
+        <h2 data-page-node-id="aCRaga6MbfBh4ZjsLtKLEu"><!--pnid:z3qdebSbSRL90x12Gq4fcQ-->历史对账单存档</h2><!--pnid:IVosUyOKgSBoBzDdgYRRwz-->
+        <button class="modal-close" id="closeHistory" aria-label="关闭" data-page-node-id="NWqJ713xOXSfI5fzS7xFiH"><!--pnid:isPdTNCWwlkKRxq5Ill5gR-->×</button><!--pnid:DavHFnOWc0HLzgyACSzgfx-->
+      </div><!--pnid:hKn71sjFXDhGKcY4DkWvCK-->
+      <div class="modal-body" id="historyList" data-page-node-id="xdCka4DxDr25uqvhGE0sPE"></div><!--pnid:W7op3Zfyus8KzZvU6nvPJm-->
+    </div><!--pnid:NHj0gAVeDpPzGCI9JWcA9C-->
+  </div><!--pnid:TkbjTGkHQFHOfd9HPAmr1j-->
+  <div class="toast no-print" id="toast" data-page-node-id="TC5rTdYcVoll5Db2IBHn4F"></div><!--pnid:KajglBUik6QRsnh6ybfbKv-->
+</div><!--pnid:wtEAJlK4CmLsa1riYECKhQ-->
+
+<script>
+(function(){
+  'use strict';
+
+  var EMBEDDED = null;
+  (function(){
+    var el = document.getElementById('embedded-data');
+    if (el) { try { EMBEDDED = JSON.parse(el.textContent); } catch (e) {} }
+  })();
+  var STORE_KEY = (EMBEDDED && EMBEDDED.storeKey) ? EMBEDDED.storeKey : 'split-bill-draft-v3';
+
+  // 默认对账期间 = 电脑当前时间的上一个月（自动处理跨年、大小月、闰年）
+  function lastMonthPeriod(){
+    var now = new Date();
+    var y = now.getFullYear(), m = now.getMonth(); // 0-11
+    var ly = m === 0 ? y - 1 : y;
+    var lm = m === 0 ? 11 : m - 1;
+    var lastDay = new Date(ly, lm + 1, 0).getDate();
+    function p2(n){ return n < 10 ? '0' + n : '' + n; }
+    var ym = ly + '-' + p2(lm + 1);
+    return { periodStart: ym + '-01', periodEnd: ym + '-' + p2(lastDay) };
+  }
+  var DEFAULT_PERIOD = lastMonthPeriod();
+
+  var INITIAL = {
+    meta: {
+      periodStart: DEFAULT_PERIOD.periodStart,
+      periodEnd: DEFAULT_PERIOD.periodEnd
+    },
+    rows: [
+      { date:'', company:'', price:'', deduct:'' },
+      { date:'', company:'', price:'', deduct:'' },
+      { date:'', company:'', price:'', deduct:'' },
+      { date:'', company:'', price:'', deduct:'' },
+      { date:'', company:'', price:'', deduct:'' }
+    ]
+  };
+
+  var state = { meta: {}, rows: [] };
+  var tbody = document.getElementById('tbody');
+
+  /* ---------- 工具函数 ---------- */
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+
+  function phHtml(s){
+    // 把「【待填】」标成高亮块，提醒用户替换
+    var safe = esc(s);
+    return safe.replace(/【待填】/g, '<span class="ph">【待填】</span>');
+  }
+
+  function parseMoney(v){
+    if (typeof v === 'number') return isFinite(v) ? v : '';
+    var s = String(v == null ? '' : v).replace(/[,\uFF0C\s\u00A5\uFFE5]/g, '');
+    if (s === '' || s === '-') return '';
+    var n = parseFloat(s);
+    return isNaN(n) ? '' : n;
+  }
+
+  function fmt(n){
+    if (n === '' || n === null || n === undefined || isNaN(n)) return '';
+    var v = Number(n);
+    if (v === 0) return '';
+    var s = v.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+    return s === '-0' ? '' : s;
+  }
+
+  /* ---------- 渲染 ---------- */
+  function createRow(row){
+    var tr = document.createElement('tr');
+    tr.className = 'row';
+    tr.innerHTML =
+      '<td class="c idx"></td>' +
+      '<td class="c edit" contenteditable="true" data-f="date">' + esc(row.date || '') + '</td>' +
+      '<td class="edit company" contenteditable="true" data-f="company">' + phHtml(row.company || '') + '</td>' +
+      '<td class="r edit" contenteditable="true" data-f="price" inputmode="decimal">' + (row.price === '' ? '' : fmt(parseMoney(row.price))) + '</td>' +
+      '<td class="r edit" contenteditable="true" data-f="deduct" inputmode="decimal">' + (row.deduct === '' ? '' : fmt(parseMoney(row.deduct))) + '</td>' +
+      '<td class="r calc" data-f="share" title="自动计算：成交价 － 金蝶扣除，最低为 0"></td>' +
+      '<td class="op no-print"><button class="del" type="button" title="删除该行">×</button></td>';
+    return tr;
+  }
+
+  function render(){
+    tbody.innerHTML = '';
+    state.rows.forEach(function(r){ tbody.appendChild(createRow(r)); });
+    renumber();
+    compute();
+    setSel(0, 1, 0, 1);
+  }
+
+  function renumber(){
+    var rows = tbody.querySelectorAll('tr.row');
+    for (var i = 0; i < rows.length; i++) {
+      rows[i].querySelector('.idx').textContent = i + 1;
+    }
+  }
+
+  /* ---------- 读取与计算 ---------- */
+  function readRow(tr){
+    return {
+      date: tr.querySelector('[data-f="date"]').textContent.trim(),
+      company: tr.querySelector('[data-f="company"]').textContent.trim(),
+      price: parseMoney(tr.querySelector('[data-f="price"]').textContent),
+      deduct: parseMoney(tr.querySelector('[data-f="deduct"]').textContent)
+    };
+  }
+
+  // 按对账期间取月份后缀，如「金蝶11月对账单」
+  function billMonth(){
+    var a = document.getElementById('periodStart').value;
+    var b = document.getElementById('periodEnd').value;
+    var ma = a && a.match(/^(\d{4})-(\d{2})/);
+    var mb = b && b.match(/^(\d{4})-(\d{2})/);
+    var ya = ma ? Number(ma[1]) : 0, moa = ma ? Number(ma[2]) : 0;
+    var yb = mb ? Number(mb[1]) : 0, mob = mb ? Number(mb[2]) : 0;
+    if (moa < 1 || moa > 12) moa = 0;
+    if (mob < 1 || mob > 12) mob = 0;
+    if (!moa && !mob) return '';
+    if (!moa) return mob + '月';
+    if (!mob || (ya === yb && moa === mob)) return moa + '月';
+    if (ya === yb) return moa + '-' + mob + '月';
+    return ya + '年' + moa + '月-' + yb + '年' + mob + '月';
+  }
+
+  function billBaseName(){
+    return '金蝶' + billMonth() + '对账单';
+  }
+
+  function syncDocTitle(){
+    document.title = billBaseName();
+  }
+
+  function compute(){
+    var rows = tbody.querySelectorAll('tr.row');
+    var tPrice = 0, tDeduct = 0, tShare = 0;
+    var valid = 0;
+
+    for (var i = 0; i < rows.length; i++) {
+      var tr = rows[i];
+      var d = readRow(tr);
+      var shareCell = tr.querySelector('[data-f="share"]');
+
+      var share = '';
+      if (d.price !== '' && d.deduct !== '') {
+        share = Math.max(0, Math.round((d.price - d.deduct) * 100) / 100);
+      }
+      shareCell.textContent = share === '' ? '' : fmt(share);
+
+      if (d.price !== '' || d.deduct !== '') valid++;
+
+      if (d.price !== '') tPrice += d.price;
+      if (d.deduct !== '') tDeduct += d.deduct;
+      if (share !== '' && share !== 0) tShare += share;
+
+    }
+
+    tPrice = Math.round(tPrice * 100) / 100;
+    tDeduct = Math.round(tDeduct * 100) / 100;
+    tShare = Math.round(tShare * 100) / 100;
+
+    document.getElementById('totalLabel').textContent = valid ? '本月小计（共 ' + valid + ' 笔）' : '本月小计';
+    document.getElementById('totalPrice').textContent = fmt(tPrice);
+    document.getElementById('totalDeduct').textContent = fmt(tDeduct);
+    document.getElementById('totalShare').textContent = fmt(tShare);
+    syncDocTitle();
+  }
+
+  // 校验规则：成交价必须大于等于金蝶扣除，超出时把扣除调整为成交价
+  function enforceRule(tr){
+    var pc = tr.querySelector('[data-f="price"]');
+    var dc = tr.querySelector('[data-f="deduct"]');
+    if (!pc || !dc) return false;
+    var price = parseMoney(pc.textContent);
+    var deduct = parseMoney(dc.textContent);
+    if (deduct === '') return false;
+    if (price === '') { dc.textContent = ''; return true; }
+    var p = Math.round(price * 100) / 100, d = Math.round(deduct * 100) / 100;
+    if (d > p) { dc.textContent = p === 0 ? '' : fmt(p); return true; }
+    return false;
+  }
+  function enforceAllRows(silent){
+    var fixed = false;
+    tbody.querySelectorAll('tr.row').forEach(function(tr){ if (enforceRule(tr)) fixed = true; });
+    if (fixed && !silent) showToast('金蝶扣除不能大于成交价，已自动调整');
+    return fixed;
+  }
+
+  /* ---------- 保存 / 读取 ---------- */
+  function collect(){
+    var meta = {
+      periodStart: document.getElementById('periodStart').value,
+      periodEnd: document.getElementById('periodEnd').value
+    };
+    var rows = [];
+    tbody.querySelectorAll('tr.row').forEach(function(tr){ rows.push(readRow(tr)); });
+    return { meta: meta, rows: rows };
+  }
+
+  // 每次打开 / 刷新自动清空重来：不自动保存草稿，也不恢复上次填写内容
+  function save(){}
+  function clearAutoDraft(){
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    try {
+      if (location.hash.indexOf('#b=') === 0) history.replaceState(null, '', location.pathname + location.search);
+    } catch (e) {}
+  }
+
+  function apply(data){
+    state = {
+      meta: Object.assign({}, INITIAL.meta, data.meta || {}),
+      rows: JSON.parse(JSON.stringify(data.rows || []))
+    };
+    document.getElementById('periodStart').value = state.meta.periodStart || INITIAL.meta.periodStart;
+    document.getElementById('periodEnd').value = state.meta.periodEnd || INITIAL.meta.periodEnd;
+    syncPrintPeriod();
+    render();
+    enforceAllRows(true);
+    compute();
+  }
+
+  /* ---------- 交互 ---------- */
+  // 输入：更新计算
+  tbody.addEventListener('input', function(e){
+    var t = e.target;
+    if (t.getAttribute && t.getAttribute('data-f')) compute();
+    save();
+  });
+
+  /* ---------- Excel 式多选与清空 ---------- */
+  var WRITABLE = {date:true, company:true, price:true, deduct:true};
+  var sel = { r1:0, c1:1, r2:0, c2:1 };
+  var editing = false;
+  var dragging = false;
+
+  function rows(){ return tbody.querySelectorAll('tr.row'); }
+  function cellAt(r, c){
+    var list = rows();
+    if (r < 0 || r >= list.length) return null;
+    return list[r].children[c] || null;
+  }
+  function activeCell(){ return cellAt(sel.r1, sel.c1); }
+  function clamp(n, lo, hi){ return Math.max(lo, Math.min(hi, n)); }
+
+  function setSel(r1, c1, r2, c2){
+    var list = rows();
+    if (!list.length) return;
+    var maxR = list.length - 1, maxC = 5;
+    sel.r1 = clamp(r1, 0, maxR); sel.c1 = clamp(c1, 0, maxC);
+    sel.r2 = clamp(r2, 0, maxR); sel.c2 = clamp(c2, 0, maxC);
+    paintSel();
+  }
+
+  function paintSel(){
+    tbody.querySelectorAll('td.sel, td.sel-active').forEach(function(t){
+      t.classList.remove('sel', 'sel-active');
+    });
+    var list = rows();
+    if (!list.length) return;
+    var rLow = Math.min(sel.r1, sel.r2), rHigh = Math.max(sel.r1, sel.r2);
+    var cLow = Math.min(sel.c1, sel.c2), cHigh = Math.max(sel.c1, sel.c2);
+    for (var r = rLow; r <= rHigh; r++) {
+      var tr = list[r]; if (!tr) continue;
+      for (var c = cLow; c <= cHigh; c++) {
+        var td = tr.children[c]; if (td) td.classList.add('sel');
+      }
+    }
+    var act = activeCell();
+    if (act) act.classList.add('sel-active');
+  }
+
+  function beginEdit(td, selectAll){
+    if (!td || !td.isContentEditable) return;
+    editing = true;
+    td.classList.remove('sel', 'sel-active');
+    td.focus();
+    var range = document.createRange();
+    range.selectNodeContents(td);
+    if (!selectAll) range.collapse(false);
+    var sn = window.getSelection();
+    sn.removeAllRanges();
+    sn.addRange(range);
+  }
+
+  function exitEdit(){
+    if (!editing) return;
+    editing = false;
+    var act = document.activeElement;
+    if (act && act.getAttribute && (act.getAttribute('data-f') === 'price' || act.getAttribute('data-f') === 'deduct')) {
+      var v = parseMoney(act.textContent);
+      act.textContent = v === '' ? '' : fmt(v);
+    }
+    if (act && act.blur) act.blur();
+    var tr = act && act.closest ? act.closest('tr.row') : null;
+    if (tr && enforceRule(tr)) showToast('金蝶扣除不能大于成交价，已自动调整');
+    paintSel();
+    compute();
+    save();
+  }
+
+  function clearSelectionContent(){
+    var list = rows();
+    var rLow = Math.min(sel.r1, sel.r2), rHigh = Math.max(sel.r1, sel.r2);
+    var cLow = Math.min(sel.c1, sel.c2), cHigh = Math.max(sel.c1, sel.c2);
+    for (var r = rLow; r <= rHigh; r++) {
+      var tr = list[r]; if (!tr) continue;
+      for (var c = cLow; c <= cHigh; c++) {
+        var td = tr.children[c]; if (!td) continue;
+        var f = td.getAttribute && td.getAttribute('data-f');
+        if (WRITABLE[f]) td.textContent = '';
+      }
+    }
+    compute();
+    save();
+  }
+
+  function copySelection(){
+    var list = rows();
+    var rLow = Math.min(sel.r1, sel.r2), rHigh = Math.max(sel.r1, sel.r2);
+    var cLow = Math.min(sel.c1, sel.c2), cHigh = Math.max(sel.c1, sel.c2);
+    var lines = [];
+    for (var r = rLow; r <= rHigh; r++) {
+      var tr = list[r]; if (!tr) continue;
+      var cells = [];
+      for (var c = cLow; c <= cHigh; c++) {
+        var td = tr.children[c];
+        cells.push(td ? td.textContent.trim() : '');
+      }
+      lines.push(cells.join('\t'));
+    }
+    var text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function(){});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta);
+    }
+  }
+
+  // 鼠标按下：选中单元格；双击进入编辑
+  tbody.addEventListener('mousedown', function(e){
+    if (e.target.closest('.del')) return;
+    var td = e.target.closest('td');
+    var tr = td && td.closest('tr.row');
+    if (!tr) return;
+    var r = Array.prototype.indexOf.call(rows(), tr);
+    var c = Array.prototype.indexOf.call(tr.children, td);
+    if (c > 5) return;
+    if (editing && td === activeCell()) return;
+    if (editing) exitEdit();
+    e.preventDefault();
+    if (e.detail >= 2 && td.classList.contains('edit')) {
+      setSel(r, c, r, c);
+      beginEdit(td, true);
+      return;
+    }
+    if (e.shiftKey) setSel(sel.r1, sel.c1, r, c);
+    else { setSel(r, c, r, c); dragging = true; }
+  });
+
+  document.addEventListener('mousemove', function(e){
+    if (!dragging) return;
+    var td = e.target.closest ? e.target.closest('td') : null;
+    var tr = td && td.closest && td.closest('tr.row');
+    if (!tr || !tbody.contains(tr)) return;
+    var r = Array.prototype.indexOf.call(rows(), tr);
+    var c = Math.min(5, Array.prototype.indexOf.call(tr.children, td));
+    setSel(sel.r1, sel.c1, r, c);
+  });
+  document.addEventListener('mouseup', function(){ dragging = false; });
+
+  tbody.addEventListener('dblclick', function(e){
+    var td = e.target.closest('td.edit');
+    if (!td) return;
+    var tr = td.closest('tr.row');
+    setSel(Array.prototype.indexOf.call(rows(), tr), Array.prototype.indexOf.call(tr.children, td),
+           Array.prototype.indexOf.call(rows(), tr), Array.prototype.indexOf.call(tr.children, td));
+    beginEdit(td, true);
+  });
+
+  // 编辑态失焦
+  tbody.addEventListener('focusout', function(e){
+    if (editing && e.target.closest && e.target.closest('tr.row')) exitEdit();
+  });
+
+  // 聚焦金额格：去掉千分位便于输入
+  tbody.addEventListener('focusin', function(e){
+    if (!editing) return;
+    var t = e.target;
+    if (!t.getAttribute) return;
+    var f = t.getAttribute('data-f');
+    if (f === 'price' || f === 'deduct') {
+      var v = parseMoney(t.textContent);
+      if (v !== '') {
+        t.textContent = String(v);
+        var range = document.createRange();
+        range.selectNodeContents(t);
+        range.collapse(false);
+        var sn = window.getSelection();
+        sn.removeAllRanges();
+        sn.addRange(range);
+      }
+    }
+  });
+
+  // 编辑态回车：提交并移动到下一行同列
+  tbody.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' || !editing) return;
+    e.preventDefault();
+    var td = e.target.closest('td.edit');
+    if (!td) return;
+    var tr = td.closest('tr.row');
+    var c = Array.prototype.indexOf.call(tr.children, td);
+    var r = Array.prototype.indexOf.call(rows(), tr);
+    exitEdit();
+    if (r + 1 < rows().length) setSel(r + 1, c, r + 1, c);
+  });
+
+  // 非编辑态键盘操作：选区移动、清空、复制、直接输入
+  document.addEventListener('keydown', function(e){
+    if (editing) {
+      if (e.key === 'Escape') { e.preventDefault(); exitEdit(); }
+      return;
+    }
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA')) return;
+    if (t && t.isContentEditable) return;
+
+    var mod = e.ctrlKey || e.metaKey;
+    if (mod && (e.key === 'c' || e.key === 'C')) { e.preventDefault(); copySelection(); return; }
+    if (mod && (e.key === 'a' || e.key === 'A')) { e.preventDefault(); setSel(0, 1, rows().length - 1, 5); return; }
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); clearSelectionContent(); return; }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      beginEdit(activeCell(), true);
+      return;
+    }
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      var tc = sel.c1 + (e.shiftKey ? -1 : 1);
+      if (tc > 5) tc = 1;
+      if (tc < 1) tc = 5;
+      setSel(sel.r1, tc, sel.r1, tc);
+      return;
+    }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      var nr = sel.r1, nc = sel.c1;
+      if (e.key === 'ArrowDown') nr++;
+      if (e.key === 'ArrowUp') nr--;
+      if (e.key === 'ArrowRight') nc++;
+      if (e.key === 'ArrowLeft') nc--;
+      if (e.shiftKey) setSel(sel.r1, sel.c1, nr, nc);
+      else setSel(nr, nc, nr, nc);
+      return;
+    }
+    if (!mod && !e.altKey && e.key.length === 1) {
+      var act = activeCell();
+      if (act && act.isContentEditable) {
+        e.preventDefault();
+        act.textContent = e.key;
+        beginEdit(act, false);
+      }
+    }
+  });
+
+  // 删除行
+  tbody.addEventListener('click', function(e){
+    var btn = e.target.closest('.del');
+    if (!btn) return;
+    var tr = btn.closest('tr');
+    tr.remove();
+    renumber();
+    compute();
+    setSel(Math.min(sel.r1, rows().length - 1), sel.c1, Math.min(sel.r1, rows().length - 1), sel.c1);
+    save();
+  });
+
+  // 粘贴：单个值按纯文本插入；从 Excel 复制的多行多列按行列批量填充
+  function isSeqColumn(matrix){
+    if (matrix.length < 2) return false;
+    for (var k = 0; k < matrix.length; k++) {
+      if (String(matrix[k][0]).trim() !== String(k + 1)) return false;
+    }
+    return true;
+  }
+
+  function pasteMatrix(matrix, startTr, startCol){
+    var rows = tbody.querySelectorAll('tr.row');
+    var startRowIdx = Array.prototype.indexOf.call(rows, startTr);
+    var col = startCol;
+
+    // Excel 连同序号列一起复制时，自动跳过序号列
+    if (isSeqColumn(matrix)) {
+      if (col === 0) col = 1;
+      matrix = matrix.map(function(r){ return r.slice(1); });
+    }
+
+    var writable = {1:'date', 2:'company', 3:'price', 4:'deduct'};
+    for (var i = 0; i < matrix.length; i++) {
+      var rowEl = tbody.querySelectorAll('tr.row')[startRowIdx + i];
+      if (!rowEl) {
+        rowEl = createRow({ date:'', company:'', price:'', deduct:'' });
+        tbody.appendChild(rowEl);
+      }
+      for (var j = 0; j < matrix[i].length; j++) {
+        var field = writable[col + j];
+        if (!field) continue;   // 序号列与自动计算的分成金额列不覆盖
+        var cell = rowEl.querySelector('[data-f="' + field + '"]');
+        var val = matrix[i][j].trim();
+        if (field === 'date' && /^(1900-01-0[01]|1899-12-30|1900\/01\/0[01])$/.test(val)) val = '';
+        if (field === 'company' && val === '0') val = '';
+        if (field === 'price' || field === 'deduct') {
+          var num = parseMoney(val);
+          cell.textContent = num === '' ? '' : fmt(num);
+        } else if (field === 'company') {
+          cell.innerHTML = phHtml(val);
+        } else {
+          cell.textContent = val;
+        }
+      }
+    }
+    renumber();
+    enforceAllRows();
+    compute();
+    save();
+  }
+
+  // 批量粘贴后压缩空行：有数据的行依次上移，末尾保留 5 行空白
+  function compactRows(){
+    var list = rows();
+    var kept = [];
+    for (var i = 0; i < list.length; i++) {
+      var d = readRow(list[i]);
+      if (d.date !== '' || d.company !== '' || d.price !== '' || d.deduct !== '') kept.push(d);
+    }
+    tbody.innerHTML = '';
+    kept.forEach(function(r){ tbody.appendChild(createRow(r)); });
+    while (tbody.querySelectorAll('tr.row').length < INITIAL.rows.length) {
+      tbody.appendChild(createRow({ date:'', company:'', price:'', deduct:'' }));
+    }
+    renumber();
+    compute();
+    setSel(0, 1, 0, 1);
+    tbody.querySelectorAll('td.sel, td.sel-active').forEach(function(t){
+      t.classList.remove('sel', 'sel-active');
+    });
+  }
+
+  document.addEventListener('paste', function(e){
+    var text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    if (!text) return;
+    var target = e.target;
+    // 日期输入框等非表格区域，交还浏览器默认粘贴
+    if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')) return;
+    if (target && target.isContentEditable && !tbody.contains(target)) return;
+    var td = target && target.closest ? target.closest('td') : null;
+    var tr = td && td.closest('tr.row');
+    var freshRow = false;
+    if (!editing && !tr) {
+      var act = activeCell();
+      if (act) {
+        tr = act.closest('tr.row');
+        td = act;
+      } else if (!rows().length && !(target && target.closest && target.closest('.modal-mask'))) {
+        // 行被删光时，补一行承接粘贴
+        var fresh = createRow({ date:'', company:'', price:'', deduct:'' });
+        tbody.appendChild(fresh);
+        renumber();
+        compute();
+        tr = fresh;
+        td = fresh.children[1];
+        freshRow = true;
+      }
+    }
+    if (!tr || !tbody.contains(tr)) return;
+    e.preventDefault();
+
+    var lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+    while (lines.length && lines[lines.length - 1].trim() === '') lines.pop();
+    var matrix = lines.map(function(l){ return l.split('\t'); });
+
+    if (matrix.length > 1 || matrix[0].length > 1) {
+      if (editing) exitEdit();
+      var startCol = Array.prototype.indexOf.call(tr.children, td);
+      if (freshRow) {
+        // 空表无选区上下文：首列像日期/序号则从付款时间列起，否则从公司抬头列起
+        var first = String(matrix[0][0] || '').trim();
+        startCol = (isSeqColumn(matrix) || /^\d{4}[-/]\d{1,2}[-/]\d{1,2}/.test(first)) ? 1 : 2;
+      }
+      pasteMatrix(matrix, tr, startCol);
+      compactRows();
+    } else if (editing && target.isContentEditable) {
+      target.textContent = text;
+      compute();
+      save();
+    } else {
+      pasteMatrix([[text]], tr, freshRow ? 2 : Array.prototype.indexOf.call(tr.children, td));
+    }
+  });
+
+  function syncPrintPeriod(){
+    var a = document.getElementById('periodStart').value;
+    var b = document.getElementById('periodEnd').value;
+    document.getElementById('printPeriod').textContent = (a || '____-__-__') + ' 至 ' + (b || '____-__-__');
+    syncDocTitle();
+  }
+  document.getElementById('periodStart').addEventListener('change', function(){ syncPrintPeriod(); save(); });
+  document.getElementById('periodEnd').addEventListener('change', function(){ syncPrintPeriod(); save(); });
+
+  // 添加一行
+  document.getElementById('addRow').addEventListener('click', function(){
+    var tr = createRow({ date:'', company:'', price:'', deduct:'' });
+    tbody.appendChild(tr);
+    renumber();
+    compute();
+    save();
+    setSel(rows().length - 1, 1, rows().length - 1, 1);
+  });
+
+  // 打印
+  document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+
+  // 导出 Excel（与页面版式一致的 HTML 表格另存 .xls）
+  document.getElementById('exportBtn').addEventListener('click', function(){
+    var data = collect();
+    var start = document.getElementById('periodStart').value;
+    var end = document.getElementById('periodEnd').value;
+    var period = '对账期间：' + (start || '____-__-__') + ' 至 ' + (end || '____-__-__');
+    var numFmt = 'mso-number-format:"0.##";text-align:right;';
+    var textFmt = 'mso-number-format:"\\@";';
+    var rowsHtml = '';
+    var sumPrice = 0, sumDeduct = 0, sumShare = 0, valid = 0;
+
+    data.rows.forEach(function(r, i){
+      var price = parseMoney(r.price), deduct = parseMoney(r.deduct);
+      var share = (price !== '' && deduct !== '') ? Math.max(0, Math.round((price - deduct) * 100) / 100) : '';
+      if (price !== '' || deduct !== '') valid++;
+      if (price !== '') sumPrice += price;
+      if (deduct !== '') sumDeduct += deduct;
+      if (share !== '') sumShare += share;
+
+      var bg = (i % 2 === 1) ? 'background:#F4F7FB;' : '';
+      rowsHtml += '<tr>' +
+        '<td class="body" style="text-align:center;' + bg + '">' + (i + 1) + '</td>' +
+        '<td class="body" style="text-align:center;' + textFmt + bg + '">' + esc(r.date) + '</td>' +
+        '<td class="body" style="text-align:left;' + bg + '">' + esc(r.company) + '</td>' +
+        '<td class="body" style="' + numFmt + bg + '">' + (price === '' || price === 0 ? '' : (Math.round(price * 100) / 100)) + '</td>' +
+        '<td class="body" style="' + numFmt + bg + '">' + (deduct === '' || deduct === 0 ? '' : (Math.round(deduct * 100) / 100)) + '</td>' +
+        '<td class="body" style="' + numFmt + bg + '">' + (share === '' || share === 0 ? '' : (Math.round(share * 100) / 100)) + '</td>' +
+      '</tr>';
+    });
+
+    rowsHtml += '<tr>' +
+      '<td class="sum" colspan="3" style="text-align:center">' + (valid ? '本月小计（共 ' + valid + ' 笔）' : '本月小计') + '</td>' +
+      '<td class="sum" style="' + numFmt + '">' + (sumPrice ? (Math.round(sumPrice * 100) / 100) : '') + '</td>' +
+      '<td class="sum" style="' + numFmt + '">' + (sumDeduct ? (Math.round(sumDeduct * 100) / 100) : '') + '</td>' +
+      '<td class="sum" style="' + numFmt + '">' + (sumShare ? (Math.round(sumShare * 100) / 100) : '') + '</td>' +
+    '</tr>';
+
+    var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">' +
+      '<head><meta charset="utf-8">' +
+      '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet>' +
+      '<x:Name>' + billBaseName() + '</x:Name><x:WorksheetOptions></x:WorksheetOptions>' +
+      '</x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->' +
+      '<style>' +
+      'table{border-collapse:collapse;table-layout:fixed;width:100%;border:1px solid #1F3864;}' +
+      'td{font-family:"Microsoft YaHei",微软雅黑,sans-serif;color:#1A2130;vertical-align:middle;}' +
+      'td.title{border:none;font-size:20pt;font-weight:bold;color:#1F3864;text-align:center;letter-spacing:4pt;padding:10px 0 4px;}' +
+      'td.period{border:none;font-size:10.5pt;color:#67758A;text-align:center;padding:0 0 14px;}' +
+      'td.th{background:#1F3864;color:#FFFFFF;font-weight:bold;font-size:11pt;text-align:center;padding:12px 8px;border:1px solid #1F3864;}' +
+      'td.body{border:1px solid #DCE4EC;font-size:10.5pt;padding:8px 10px;height:34px;}' +
+      'td.sum{background:#E4EBF3;font-weight:bold;color:#1F3864;font-size:11pt;padding:12px 10px;border:1px solid #9AA7B4;border-top:1.5px solid #1F3864;}' +
+      '</style></head><body>' +
+      '<table>' +
+      '<colgroup><col width="56"><col width="144"><col width="408"><col width="122"><col width="122"><col width="122"></colgroup>' +
+      '<tr><td colspan="6" class="title">金蝶对账单</td></tr>' +
+      '<tr><td colspan="6" class="period">' + esc(period) + '</td></tr>' +
+      '<tr>' +
+        '<td class="th">序号</td>' +
+        '<td class="th">客户付款时间</td>' +
+        '<td class="th">公司抬头</td>' +
+        '<td class="th">成交价</td>' +
+        '<td class="th">金蝶扣除</td>' +
+        '<td class="th">分成金额</td>' +
+      '</tr>' +
+      rowsHtml +
+      '</table></body></html>';
+
+    var blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = billBaseName() + '.xls';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  });
+
+  /* ---------- 独立 HTML 文件 / 历史存档 ---------- */
+  var HISTORY_KEY = 'split-bill-history-v1';
+  var toastTimer = null;
+  function showToast(msg){
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2200);
+  }
+
+  function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+  function stampStr(){
+    var d = new Date();
+    return '' + d.getFullYear() + pad2(d.getMonth()+1) + pad2(d.getDate()) +
+      '_' + pad2(d.getHours()) + pad2(d.getMinutes());
+  }
+  function timeStr(ts){
+    var d = new Date(ts);
+    return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()) +
+      ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function downloadStandalone(data, filename){
+    var payload = { storeKey: 'split-bill-' + Date.now(), standalone: true, data: data };
+    var clean = document.documentElement.cloneNode(true);
+    var tb = clean.querySelector('#tbody');
+    if (tb) tb.innerHTML = '';
+    clean.querySelectorAll('td.sel, td.sel-active').forEach(function(t){
+      t.classList.remove('sel', 'sel-active');
+    });
+    var modal = clean.querySelector('#historyModal');
+    if (modal) { modal.classList.remove('open'); var hl = modal.querySelector('#historyList'); if (hl) hl.innerHTML = ''; }
+    var toastEl = clean.querySelector('#toast');
+    if (toastEl) { toastEl.classList.remove('show'); toastEl.textContent = ''; }
+    var oldTag = clean.querySelector('#embedded-data');
+    if (oldTag) oldTag.remove();
+    var tag = document.createElement('script');
+    tag.id = 'embedded-data';
+    tag.type = 'application/json';
+    tag.textContent = JSON.stringify(payload).replace(/</g, '\\u003c');
+    clean.querySelector('head').appendChild(tag);
+
+    var html = '<!DOCTYPE html>\n' + clean.outerHTML;
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  }
+
+  function loadHistory(){
+    try {
+      var arr = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveHistory(list){
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); return true; }
+    catch (e) { return false; }
+  }
+  // 存档去重键：包含单月/多月名称与起始年月，如「金蝶11月对账单|2026-11」
+  // 单月、多月及月份有重合但期间不同的存档互不覆盖
+  function archiveKeyOf(name, start, end){
+    var m = (start || '').match(/^(\d{4})-(\d{2})/) || (end || '').match(/^(\d{4})-(\d{2})/);
+    return (name || '') + '|' + (m ? m[1] + '-' + m[2] : '');
+  }
+
+  // 另存历史：相同期间仅保留最新一份，仅登记到历史清单，不弹出下载
+  document.getElementById('archiveBtn').addEventListener('click', function(){
+    var data = collect();
+    var name = billBaseName();
+    var filename = name + '_' + stampStr() + '.html';
+    var share = 0, count = 0;
+    data.rows.forEach(function(r){
+      var pr = parseMoney(r.price), de = parseMoney(r.deduct);
+      if (pr !== '' || de !== '') count++;
+      if (pr !== '' && de !== '') share += Math.max(0, Math.round((pr - de) * 100) / 100);
+    });
+    var archiveKey = archiveKeyOf(name, data.meta.periodStart, data.meta.periodEnd);
+    var list = loadHistory();
+    var replaced = false;
+    if (archiveKey.indexOf('|') > 0) {
+      list = list.filter(function(item){
+        var k = item.archiveKey || (item.monthKey ? ((item.name || '') + '|' + item.monthKey)
+          : archiveKeyOf(item.name || '', item.periodStart, (item.data && item.data.meta && item.data.meta.periodEnd) || ''));
+        if (k === archiveKey) { replaced = true; return false; }
+        return true;
+      });
+    }
+    var id = Date.now();
+    while (list.some(function(x){ return x.id === id; })) id++;
+    list.unshift({
+      id: id,
+      archiveKey: archiveKey,
+      name: name,
+      filename: filename,
+      periodStart: data.meta.periodStart || '',
+      periodEnd: data.meta.periodEnd || '',
+      count: count,
+      total: Math.round(share * 100) / 100,
+      savedAt: Date.now(),
+      data: data
+    });
+    var ok = saveHistory(list);
+    showToast(ok
+      ? ((replaced ? '已更新' : '已加入历史存档：') + name + '（相同期间仅保留一份，刷新本页会自动清空）')
+      : '浏览器未允许保存历史清单，请在「历史存档」中点「下载」保存文件');
+  });
+
+  // 历史存档列表
+  var modal = document.getElementById('historyModal');
+  function renderHistory(){
+    var list = loadHistory();
+    var box = document.getElementById('historyList');
+    if (!list.length) {
+      box.innerHTML = '<div class="hist-empty">暂无历史存档。本页每次打开或刷新都会自动清空重来，填好后请点「另存历史」保存到历史清单（相同期间仅保留最新一份，单月与多月分别保留），或点「下载」存成独立文件。</div>';
+      return;
+    }
+    box.innerHTML = list.map(function(item){
+      var title = esc(item.name || '对账单');
+      var period = (item.periodStart || '____-__-__') + ' 至 ' + (item.periodEnd || '____-__-__');
+      var total = fmt(Math.max(0, Number(item.total) || 0)) || '0';
+      return '<div class="hist-item" data-id="' + item.id + '">' +
+        '<div class="hist-info">' +
+          '<div class="hist-name">' + title + '</div>' +
+          '<div class="hist-meta">' + esc(period) + ' · 共 ' + item.count + ' 笔 · 分成合计 ' + esc(total) +
+            '<br>存档时间：' + esc(timeStr(item.savedAt)) + '</div>' +
+        '</div>' +
+        '<div class="hist-ops">' +
+          '<button class="btn" data-act="open">打开</button>' +
+          '<button class="btn" data-act="download">下载</button>' +
+          '<button class="btn danger" data-act="delete">删除</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+  document.getElementById('historyBtn').addEventListener('click', function(){
+    renderHistory();
+    modal.classList.add('open');
+  });
+  document.getElementById('closeHistory').addEventListener('click', function(){ modal.classList.remove('open'); });
+  modal.addEventListener('click', function(e){ if (e.target === modal) modal.classList.remove('open'); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && modal.classList.contains('open')) modal.classList.remove('open');
+  });
+  document.getElementById('historyList').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    var itemEl = btn.closest('.hist-item');
+    var id = Number(itemEl.getAttribute('data-id'));
+    var list = loadHistory();
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) { idx = i; break; } }
+    if (idx < 0) return;
+    var item = list[idx];
+    var act = btn.getAttribute('data-act');
+    if (act === 'open') {
+      apply(item.data);
+      save();
+      modal.classList.remove('open');
+      showToast('已打开：' + (item.name || '历史对账单'));
+    } else if (act === 'download') {
+      downloadStandalone(item.data, item.filename || (item.name + '.html'));
+      showToast('已下载：' + (item.filename || (item.name + '.html')));
+    } else if (act === 'delete') {
+      list.splice(idx, 1);
+      saveHistory(list);
+      renderHistory();
+      showToast('已删除该条存档');
+    }
+  });
+
+  // 清空重来
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    apply(JSON.parse(JSON.stringify(INITIAL)));
+    save();
+    var tag = document.getElementById('embedded-data');
+    if (tag) {
+      tag.remove();
+      // 独立存档文件被清空后，用标记保证刷新也不再恢复内嵌存档
+      try { history.replaceState(null, '', location.pathname + location.search + '#cleared'); } catch (e) {}
+    }
+    tbody.querySelectorAll('td.sel, td.sel-active').forEach(function(t){
+      t.classList.remove('sel', 'sel-active');
+    });
+  });
+
+  /* ---------- 启动：每次打开 / 刷新都清空重来 ---------- */
+  var cleared = location.hash === '#cleared';
+  clearAutoDraft();
+  if (!cleared && EMBEDDED && EMBEDDED.standalone && EMBEDDED.data) {
+    // 历史存档中「下载」出的独立 HTML 文件，保留该份存档内容
+    apply(EMBEDDED.data);
+  } else {
+    apply(JSON.parse(JSON.stringify(INITIAL)));
+  }
+  // 初始不带选区高亮，保持空白观感；点击或按键后正常显示选区
+  tbody.querySelectorAll('td.sel, td.sel-active').forEach(function(t){
+    t.classList.remove('sel', 'sel-active');
+  });
+})();
+</script><!--pnid:GY8txffjkW1KgzRyhp4a2w-->
+
+
+</body><!--pnid:jFncxU5lAEcXwOy14rUFCj--></html>
